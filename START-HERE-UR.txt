@@ -1,0 +1,68 @@
+APEX MANAGEMENT SOLUTIONS — ALL-IN-ONE PACKAGE
+=================================================
+
+یہ ایک ہی ZIP پیکج ہے۔ اس میں ویب ایپ، CSS/JavaScript، لوگو/آئیکنز،
+PWA فائلیں، Supabase SQL، دونوں Edge Functions، GitHub Actions workflow
+اور اردو README شامل ہیں۔
+
+اہم وضاحت
+---------
+یہ ZIP ایپ کا مکمل source/deployment package ہے۔ اصل live ممبرز، ادائیگیوں
+اور اکاؤنٹس کا ڈیٹا Supabase cloud project میں رہتا ہے؛ اسے ZIP میں شامل
+کرنے سے live database کی نقل نہیں بنتی۔ موجودہ Supabase project کا ڈیٹا
+محفوظ رکھیں اور غیر ضروری طور پر database reset نہ کریں۔
+
+فولڈر کی ساخت
+-------------
+Apex-Management-Solutions--main/
+  index.html, app.js, auth.js, styles.css
+  supabase-config.js
+  manifest.webmanifest, sw.js, icons and logo
+  supabase/schema.sql
+  supabase/migrations/
+  supabase/functions/admin-create-user/
+  supabase/functions/login-with-username/
+  .github/workflows/deploy-supabase-function.yml
+  README-UR.txt
+
+انسٹال / اپڈیٹ کرنے کا طریقہ
+----------------------------
+1. ZIP کو Extract کریں۔
+2. GitHub repository میں اندرونی فولڈر
+   Apex-Management-Solutions--main کی تمام فائلیں اور فولڈرز اپلوڈ کریں۔
+   ZIP کو اکیلا GitHub Pages پر اپلوڈ نہ کریں۔
+3. GitHub repository کی Settings → Pages میں main branch اور root منتخب کریں۔
+4. Supabase میں پہلے سے چلتے ہوئے project کو ہی استعمال کریں۔
+5. اگر نیا Supabase project بنا رہے ہیں تو SQL Editor میں
+   supabase/schema.sql مکمل ایک مرتبہ چلائیں۔
+6. اگر پرانا project پہلے schema کے ساتھ چل رہا ہے تو موجودہ README-UR.txt
+   کے مطابق migration ترتیب سے چلائیں۔ ایک ہی SQL دوبارہ چلانے سے پہلے
+   backup ضرور لیں۔
+7. GitHub Settings → Secrets and variables → Actions میں
+   SUPABASE_ACCESS_TOKEN خود اپنے GitHub repository secret کے طور پر رکھیں۔
+   اس کے بعد workflow دونوں Edge Functions deploy کرے گا۔
+8. Supabase Auth میں Email/Phone، Site URL، Redirect URLs اور SMTP/SMS
+   اپنی ضرورت کے مطابق configure کریں۔
+9. پہلے test Admin اور test Member بنا کر login، permissions، payments،
+   reports، backup/restore اور دو devices پر sync آزمائیں۔
+
+سکیورٹی
+-------
+- Browser میں صرف Supabase publishable key استعمال ہوتی ہے۔
+- service_role key، database password یا access token کبھی بھی اس ZIP،
+  HTML، JavaScript یا GitHub Pages میں شامل نہ کریں۔
+- Supabase/GitHub کے secrets صرف متعلقہ server-side settings میں رکھیں۔
+- حقیقی مالی ریکارڈ سے پہلے الگ test accounts اور backup استعمال کریں۔
+
+اہم تکنیکی حد
+-------------
+اس ورژن میں cloud app state ایک JSON record میں محفوظ ہے اور sync
+last-write-wins ہے۔ دو devices پر ایک ہی وقت میں تبدیلی سے ایک دوسرے کی
+تبدیلی overwrite ہو سکتی ہے۔ Duplicate payment روکنے کی موجودہ جانچ
+client-side ہے؛ مکمل production مالی استعمال سے پہلے database-level
+atomic payments اور unique constraints کی الگ implementation اور testing
+درکار ہے۔ اس لیے اس پیکج کو tested production-certified نظام نہ سمجھیں۔
+
+یہ پیکج آپ کی فراہم کردہ موجودہ ایپ کی فائلوں کو برقرار رکھتے ہوئے ایک
+جگہ جمع کیا گیا ہے؛ Supabase cloud data یا اکاؤنٹس کو خودکار طور پر
+download، migrate یا reset نہیں کرتا۔
