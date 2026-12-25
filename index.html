@@ -7,7 +7,7 @@
   <meta name="description" content="Apex Committee">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=8">
   <title>Apex Committee</title>
 </head>
 <body>
@@ -20,16 +20,63 @@
     <button id="installBtn" class="install hidden" data-i18n="install">انسٹال کریں</button>
   </div>
 </header>
+  <section id="authGate" class="auth-gate">
+    <div class="auth-card">
+      <h1>APEX MANAGEMENT SOLUTIONS</h1>
+      <p>یوزر نیم، موبائل نمبر یا ای میل سے لاگ اِن کریں</p>
+      <form id="loginForm" class="stack-form">
+        <label>یوزر نیم / موبائل نمبر / ای میل<input id="loginIdentifier" autocomplete="username" required></label>
+        <label>پاس ورڈ<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">Login</button>
+      </form>
+      <div class="auth-links"><button type="button" id="forgotPasswordBtn">Forgot Password?</button><button type="button" id="forgotUsernameBtn">Forgot Username?</button></div>
+      <p id="authMessage" class="note" role="status"></p>
+      <details class="first-admin"><summary>پہلا Admin اکاؤنٹ بنائیں</summary>
+        <form id="firstAdminForm" class="stack-form">
+          <label>نام<input id="adminName" required></label><label>یوزر نیم<input id="adminUsername" required minlength="3"></label>
+          <label>ای میل<input id="adminEmail" type="email" required></label><label>پاس ورڈ<input id="adminPassword" type="password" required minlength="8"></label>
+          <button class="primary" type="submit">Admin اکاؤنٹ بنائیں</button>
+        </form>
+      </details>
+      <div id="otpPanel" class="hidden"><label>تصدیقی کوڈ<input id="otpCode" inputmode="numeric" autocomplete="one-time-code"></label><button id="verifyOtpBtn" type="button">تصدیق کریں</button></div>
+      <div id="recoveryPanel" class="hidden"><label>نیا پاس ورڈ<input id="recoveryPassword" type="password" minlength="8"></label><button id="saveNewPasswordBtn" type="button">نیا پاس ورڈ محفوظ کریں</button></div>
+    </div>
+  </section>
 <main>
   <section class="hero"><div><span class="eyebrow" data-i18n="dashboard">ڈیش بورڈ</span><h1 data-i18n="committeeManagement">کمیٹی مینجمنٹ</h1><p data-i18n="subtitle">روزانہ وصولی، ممبرز اور ادائیگیوں کا ریکارڈ</p></div><div class="offline" id="connectionStatus"></div></section>
   <section class="stats"><article><small data-i18n="totalMembers">کل ممبرز</small><b id="memberCount">0</b></article><article><small data-i18n="todayCollection">آج کی وصولی</small><b id="todayTotal">Rs 0</b></article><article><small data-i18n="dailyInstallment">موجودہ روزانہ قسط</small><b id="dailyAmount">Rs 1,000</b></article></section>
-  <nav class="tabs"><button class="tab active" data-tab="members" data-i18n="members">ممبرز</button><button class="tab" data-tab="collection" data-i18n="collectInstallment">قسط جمع کریں</button><button class="tab" data-tab="settings" data-i18n="settings">سیٹنگز</button></nav>
-  <section id="members" class="panel"><div class="panel-head"><h2 data-i18n="members">ممبرز</h2><button id="addMemberBtn" class="primary"><span data-i18n="newMember">+ نیا ممبر</span></button></div>
+  <nav class="tabs" aria-label="Main menu"><button class="tab" data-tab="members" data-i18n="membersFolder">📁 ممبرز</button><button class="tab" data-tab="collection" data-i18n="collectInstallment">قسط جمع کریں</button><button class="tab" data-tab="committees">کمیٹیاں</button><button class="tab" data-tab="reports">رپورٹس</button><button class="tab" data-tab="settings" data-i18n="settings">سیٹنگز</button></nav>
+  <section id="members" class="panel hidden"><div class="panel-head"><h2 data-i18n="membersList">ممبرز لسٹ</h2><button id="addMemberBtn" class="primary"><span data-i18n="newMember">+ نیا ممبر</span></button></div>
     <form id="memberForm" class="inline-form hidden"><input id="memberName" data-i18n-placeholder="memberName" placeholder="ممبر کا نام" required><input id="memberPhone" data-i18n-placeholder="phoneOptional" placeholder="موبائل نمبر (اختیاری)" inputmode="tel"><button class="primary" type="submit" data-i18n="save">محفوظ کریں</button><button type="button" id="cancelMember" data-i18n="cancel">منسوخ</button></form><div id="memberList" class="member-list"></div>
   </section>
-  <section id="collection" class="panel hidden"><h2 data-i18n="dailyCollection">روزانہ قسط جمع کریں</h2><form id="paymentForm" class="stack-form"><label><span data-i18n="member">ممبر</span><select id="paymentMember" required></select></label><label><span data-i18n="amountRupees">رقم (روپے)</span><input id="paymentAmount" type="number" min="1" step="1" required></label><label><span data-i18n="date">پہلی قسط کی تاریخ</span><input id="paymentDate" type="date" required></label><label><span data-i18n="installmentCount">قسطوں کی تعداد (1 سے 10 دن)</span><input id="installmentCount" type="number" min="1" max="10" step="1" value="1" required></label><button class="primary" type="submit" data-i18n="saveInstallment">قسط محفوظ کریں</button></form><h3 data-i18n="recentCollections">حالیہ وصولیاں</h3><div id="paymentList"></div></section>
-  <section id="settings" class="panel hidden"><h2 data-i18n="committeeSettings">کمیٹی سیٹنگز</h2><form id="amountForm" class="stack-form"><label><span data-i18n="newDailyFixed">نئی روزانہ فکس قسط (روپے)</span><input id="newDailyAmount" type="number" min="1" required></label><label><span data-i18n="effectiveDate">نئی رقم لاگو ہونے کی تاریخ</span><input id="effectiveDate" type="date" required></label><button class="primary" type="submit" data-i18n="changeAmount">رقم تبدیل کریں</button></form><p class="note" data-i18n="amountNote">نئی رقم منتخب تاریخ سے لاگو ہوگی۔ پہلے سے محفوظ شدہ وصولیوں کا ریکارڈ تبدیل نہیں ہوگا۔</p><h3 data-i18n="amountHistory">قسط کی تبدیلیوں کی تاریخ</h3><div id="amountHistory"></div></section>
+  <section id="collection" class="panel hidden"><h2 data-i18n="dailyCollection">روزانہ قسط جمع کریں</h2>
+    <form id="paymentForm" class="stack-form">
+      <label><span data-i18n="member">ممبر</span><select id="paymentMember" required></select></label>
+      <label><span data-i18n="paymentType">ادائیگی کی قسم</span><select id="paymentMode"><option value="daily" data-i18n="dailyPayment">روزانہ / چند دن</option><option value="month" data-i18n="monthlyAdvance">پورے مہینے کی ایڈوانس</option></select></label>
+      <label id="amountLabel"><span data-i18n="amountRupees">رقم (روپے)</span><input id="paymentAmount" type="number" min="1" step="1" required></label>
+      <label id="dateLabel"><span data-i18n="date">پہلی قسط کی تاریخ</span><input id="paymentDate" type="date" required></label>
+      <label id="countLabel"><span data-i18n="installmentCount">قسطوں کی تعداد (1 سے 10 دن)</span><input id="installmentCount" type="number" min="1" max="10" step="1" value="1" required></label>
+      <label id="monthLabel" class="hidden"><span data-i18n="selectMonth">مہینہ منتخب کریں</span><input id="paymentMonth" type="month"></label>
+      <p id="monthEstimate" class="note hidden"></p>
+      <button class="primary" type="submit" data-i18n="saveInstallment">قسط محفوظ کریں</button>
+    </form>
+    <h3 data-i18n="pendingToday">آج کی پینڈنگ قسطیں</h3><div id="pendingList"></div>
+    <h3 data-i18n="recentCollections">حالیہ وصولیاں</h3><div id="paymentList"></div>
+  </section>
+  <section id="committees" class="panel hidden"><h2>کمیٹی مینجمنٹ</h2>
+    <form id="committeeForm" class="stack-form"><label>کمیٹی کا نام<input id="committeeName" required></label><label>ممبرز منتخب کریں<select id="committeeMembers" multiple size="5" required></select></label><label>باری کا طریقہ<select id="committeeOrder"><option value="fixed">مقررہ ترتیب</option><option value="draw">قرعہ اندازی</option></select></label><button class="primary" type="submit">کمیٹی بنائیں</button></form><div id="committeeList"></div>
+  </section>
+  <section id="reports" class="panel hidden"><h2>رپورٹس</h2>
+    <div class="stack-form"><label>روزانہ رپورٹ کی تاریخ<input id="reportDate" type="date"></label><button type="button" id="dailyReportBtn">روزانہ رپورٹ</button><label>ماہانہ رپورٹ کا مہینہ<input id="reportMonth" type="month"></label><button type="button" id="monthlyReportBtn">ماہانہ رپورٹ</button><label>ممبر منتخب کریں<select id="reportMember"></select></label><button type="button" id="memberReportBtn">ممبر وائز رپورٹ</button><button type="button" id="downloadReportBtn">رپورٹ CSV ڈاؤن لوڈ</button></div><div id="reportResult" class="report-result"></div>
+  </section>
+  <section id="settings" class="panel hidden"><h2 data-i18n="committeeSettings">کمیٹی سیٹنگز</h2>
+    <div class="brand-settings"><h3>ایپ کی شناخت</h3><label>ایپ / کاروبار کا نام<input id="appDisplayName" maxlength="60"></label><label>لوگو تبدیل کریں<input id="appLogoFile" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="saveBrandBtn" type="button">نام اور لوگو محفوظ کریں</button></div>
+    <div class="brand-settings"><h3>اپنا اکاؤنٹ</h3><label>نیا یوزر نیم<input id="myNewUsername" minlength="3"></label><button id="changeUsernameBtn" type="button">یوزر نیم تبدیل کریں</button><label>نیا پاس ورڈ<input id="myNewPassword" type="password" minlength="8"></label><button id="changePasswordBtn" type="button">پاس ورڈ تبدیل کریں</button><p id="profileSettingsMessage" class="note"></p></div><form id="amountForm" class="stack-form"><label><span data-i18n="newDailyFixed">نئی روزانہ فکس قسط (روپے)</span><input id="newDailyAmount" type="number" min="1" required></label><label><span data-i18n="effectiveDate">نئی رقم لاگو ہونے کی تاریخ</span><input id="effectiveDate" type="date" required></label><button class="primary" type="submit" data-i18n="changeAmount">رقم تبدیل کریں</button></form><p class="note" data-i18n="amountNote">نئی رقم منتخب تاریخ سے لاگو ہوگی۔ پہلے سے محفوظ شدہ وصولیوں کا ریکارڈ تبدیل نہیں ہوگا۔</p><h3 data-i18n="amountHistory">قسط کی تبدیلیوں کی تاریخ</h3><div id="amountHistory"></div>
+    <div id="adminUsersPanel" class="admin-users hidden"><h3>نیا User اکاؤنٹ بنائیں</h3><form id="createUserForm" class="stack-form"><label>نام<input id="newUserName" required></label><label>یوزر نیم<input id="newUsername" minlength="3" required></label><label>ای میل (یا فون نمبر)<input id="newUserEmail" type="email"></label><label>فون نمبر<input id="newUserPhone" inputmode="tel"></label><label>عارضی پاس ورڈ<input id="newUserPassword" type="password" minlength="8" required></label><label>ممبر منتخب کریں<select id="newUserMember" required><option value="">پہلے ممبر منتخب کریں</option></select></label><button class="primary" type="submit">User بنائیں</button></form><div id="adminUserMessage" class="note"></div><h3>اکاؤنٹس کی فہرست</h3><div id="adminUserList"></div></div>
+    <div class="reset-actions"><h3>Backup / Restore</h3><button id="backupDataBtn" type="button">Backup ڈاؤن لوڈ</button><label class="restore-label">Restore فائل منتخب کریں<input id="restoreDataFile" type="file" accept="application/json"></label></div><div class="reset-actions"><h3>ڈیٹا مینجمنٹ</h3><button id="resetSystemBtn" class="danger" type="button">Reset</button><button id="undoResetBtn" type="button" disabled>Undo</button><p class="note">Reset سے ادائیگیاں صفر ہوں گی، ممبرز اور بنیادی سیٹنگز برقرار رہیں گی۔ دوبارہ Reset کی تصدیق مستقل فائنل ہوگی۔</p></div>
+  </section>
   <footer><span>Developer: Moazzam Riaz</span><span>Apex Committee</span></footer>
 </main>
-<script src="app.js?v=6"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script><script src="auth.js"></script><script src="app.js?v=9"></script>
 </body></html>
