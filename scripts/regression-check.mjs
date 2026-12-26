@@ -61,8 +61,8 @@ if (/while\s*\(\s*cursor\s*<=\s*currentDay\s*\)/.test(appSource)) pass('advance 
 else fail('advance deductions must include the current day');
 if (!/wallet\.lastProcessedDate\s*=\s*today\(\)/.test(appSource)) pass("editing advance balance does not skip today's deduction");
 else fail("editing advance balance must not skip today's deduction");
-if (appSource.includes('if(remaining<due){advance.lastProcessedDate=cursor;changed=true;break;}')) pass('insufficient advance remains pending without partial deduction');
-else fail('insufficient advance protection is missing');
+if (appSource.includes('if(remaining<due){if(cursor<currentDay){advance.lastProcessedDate=cursor;changed=true;cursor=dateAfter(cursor,1);continue;}break;}')) pass('insufficient advance stays pending and old dates are not backfilled');
+else fail('insufficient advance and no-backfill protection is missing');
 
 const authSource = read('auth.js');
 if (authSource.includes('BACKGROUND_LOGOUT_MS=90_000') && authSource.includes('visibilitychange') && authSource.includes('pagehide')) pass('background timeout logout is wired for minimize and close');
