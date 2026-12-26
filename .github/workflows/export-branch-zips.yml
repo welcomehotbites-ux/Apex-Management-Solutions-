@@ -1,0 +1,50 @@
+name: Export all remaining branch source ZIPs
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with all branch history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create one source ZIP per remaining branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin "+refs/heads/*:refs/remotes/origin/*"
+          mkdir -p APEX-ALL-BRANCHES-BACKUP
+          branches=(
+            "backup-before-auth-repair-2026-12-26"
+            "backup-main-before-final-merge-2026-12-27"
+            "final-integration-review-2026-12-27"
+            "welcomehotbites-ux-patch-1-apex-final-update"
+            "welcomehotbites-ux-patch-1apex-final-update"
+          )
+          for branch in "${branches[@]}"; do
+            if git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
+              git archive --format=zip --output="APEX-ALL-BRANCHES-BACKUP/$branch.zip" "refs/remotes/origin/$branch"
+              echo "Created $branch.zip"
+            else
+              echo "::error::Branch not found: $branch"
+              exit 1
+            fi
+          done
+          ls -lh APEX-ALL-BRANCHES-BACKUP
+
+      - name: Upload all branch ZIPs as one downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: APEX-ALL-BRANCHES-BACKUP
+          path: APEX-ALL-BRANCHES-BACKUP/
+          if-no-files-found: error
+          retention-days: 7
