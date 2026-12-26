@@ -8,13 +8,13 @@
   "description": "Apex Daily Committee Management App",
   "icons": [
     {
-      "src": "apex-committee-app-icon.svg",
+      "src": "apex-committee-app-icon.svg?v=21",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "apex-committee-app-icon.svg",
+      "src": "apex-committee-app-icon.svg?v=21",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
