@@ -2,7 +2,10 @@
  const $=id=>document.getElementById(id); const msg=s=>{ $('authMessage').textContent=s; };
  if(!window.supabase || !window.APEX_SUPABASE_URL || !window.APEX_SUPABASE_PUBLISHABLE_KEY){document.body.classList.add('app-locked');msg('Supabase config load نہیں ہوئی؛ لاگ اِن کے بغیر ایپ نہیں کھولی جا سکتی۔ انٹرنیٹ اور Supabase connection چیک کریں۔');return;}
  const client=window.supabase.createClient(window.APEX_SUPABASE_URL,window.APEX_SUPABASE_PUBLISHABLE_KEY);
- window.apexSupabase=client; let orgId=null, profile=null, applyingCloud=false, syncTimer=null, localDirty=false, cloudResetPending=false;
+ window.apexSupabase=client;
+ async function applyPublicBrand(brand){if(!brand||typeof brand!=='object')return;const name=String(brand.name||'APEX MANAGEMENT SOLUTIONS');const tagline=String(brand.tagline||'یوزر نیم، موبائل نمبر یا ای میل سے لاگ اِن کریں');const h=$('loginBrandName'),p=$('loginBrandTagline');if(h)h.textContent=name;if(p)p.textContent=tagline;if(brand.logo){const logo=document.querySelector('.brand-logo');if(logo)logo.src=brand.logo;}document.title=name;try{localStorage.setItem('apexPublicBrand',JSON.stringify(brand));}catch{}}
+ async function refreshPublicBrand(){try{const {data,error}=await client.rpc('apex_get_public_brand');if(error)throw error;await applyPublicBrand(data||{});}catch{try{const cached=JSON.parse(localStorage.getItem('apexPublicBrand')||'null');if(cached)await applyPublicBrand(cached);}catch{}}}
+ refreshPublicBrand();setInterval(refreshPublicBrand,30000); let orgId=null, profile=null, applyingCloud=false, syncTimer=null, localDirty=false, cloudResetPending=false;
  const showApp=ok=>{ $('authGate').classList.toggle('hidden',ok); document.body.classList.toggle('app-locked',!ok); document.body.classList.toggle('viewer-mode',!!(ok&&profile?.role==='viewer')); document.body.classList.toggle('staff-mode',!!(ok&&profile?.role==='staff')); document.body.classList.toggle('member-mode',!!(ok&&profile?.role==='member')); if(ok && profile?.role==='admin') $('adminUsersPanel').classList.remove('hidden'); };
  async function syncPull(){
    if(!orgId || profile?.role!=='admin')return false; const {data,error}=await client.from('apex_app_state').select('data,reset_pending,updated_by').eq('org_id',orgId).maybeSingle();
@@ -32,6 +35,7 @@
    } else {
      if(!navigator.onLine)throw new Error('ممبر اکاؤنٹ کی محفوظ تفصیل دیکھنے کے لیے انٹرنیٹ درکار ہے۔');
      const {data:ownData,error:ownError}=await client.rpc('apex_get_my_member_data'); if(ownError)throw ownError;
+     const {data:publicBrand}=await client.rpc('apex_get_public_brand'); if(publicBrand)ownData.brand=publicBrand;
      applyingCloud=true; localStorage.setItem('apexData',JSON.stringify(ownData)); applyingCloud=false;
    }
    showApp(true);if(profile.role==='admin'&&navigator.onLine){loadAdminUsers();populateMemberChoices();}
