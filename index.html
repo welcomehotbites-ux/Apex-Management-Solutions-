@@ -83,7 +83,9 @@
     </form>
     <h3 data-i18n="pendingToday">آج کی پینڈنگ قسطیں</h3><div id="pendingList"></div>
     <h3 data-i18n="recentCollections">حالیہ وصولیاں</h3><div id="paymentList"></div>
-  <div class="payment-delete-panel">
+  <details class="payment-delete-panel record-update-folder admin-only">
+    <summary data-i18n="recordUpdateFolder">Record Update</summary>
+    <div class="record-update-content">
     <h3 data-i18n="deleteMemberPaymentsTitle">ممبر کی مخصوص ادائیگیاں حذف کریں</h3>
     <div class="stack-form">
       <label><span data-i18n="deleteMemberSelect">ممبر منتخب کریں</span><select id="deletePaymentMember"></select></label>
@@ -94,7 +96,8 @@
       <button type="button" id="deleteSelectedPaymentsBtn" class="danger" data-i18n="deleteSelectedPayments">منتخب ریکارڈ حذف کریں</button>
       <p class="note" data-i18n="deletePaymentsSafety">صرف منتخب ممبر اور منتخب مدت کی ادائیگیاں حذف ہوں گی۔ پہلے تصدیق مانگی جائے گی۔</p>
     </div>
-  </div>
+    </div>
+  </details>
 
   </section>
   <section id="committees" class="panel hidden"><h2 data-i18n="committeeManagement">کمیٹی مینجمنٹ</h2>
