@@ -1,0 +1,48 @@
+import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
+
+const read = (file) => fs.readFileSync(file, 'utf8');
+const fail = (message) => { console.error('FAIL:', message); process.exitCode = 1; };
+const pass = (message) => console.log('PASS:', message);
+
+const html = read('index.html');
+const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((m) => m[1]);
+const idSet = new Set(ids);
+const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
+if (duplicates.length) fail('Duplicate HTML id(s): ' + [...new Set(duplicates)].join(', '));
+else pass('HTML element IDs are unique');
+
+for (const file of ['app.js', 'auth.js']) {
+  const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
+  if (result.status !== 0) fail(file + ' syntax check failed: ' + (result.stderr || result.stdout).trim());
+  else pass(file + ' syntax is valid');
+
+  const source = read(file);
+  const refs = [...source.matchAll(/\\$\\(\\s*['"]([^'"]+)['"]\\s*\\)/g)].map((m) => m[1]);
+  const missing = [...new Set(refs.filter((id) => !idSet.has(id)))];
+  if (missing.length) fail(file + ' references missing HTML id(s): ' + missing.join(', '));
+  else pass(file + ' DOM ID references exist in index.html');
+}
+
+const tabs = [...html.matchAll(/data-tab=["']([^"']+)["']/g)].map((m) => m[1]);
+for (const tab of tabs) {
+  if (!idSet.has(tab)) fail('Navigation tab has no matching panel: ' + tab);
+}
+if (tabs.length && tabs.every((tab) => idSet.has(tab))) pass('Every navigation tile has a matching panel');
+
+if (/option\\s+value=["']ur["'][^>]*>/.test(html) && /option\\s+value=["']en["'][^>]*>/.test(html)) pass('Urdu and English language options exist');
+else fail('Urdu/English language options are missing');
+
+for (const [label, token, file] of [
+  ['backup download', 'backupDataBtn', 'app.js'],
+  ['backup restore', 'restoreDataFile', 'app.js'],
+  ['language persistence', 'apexLanguage', 'app.js'],
+  ['role-based admin guard', 'requireAdmin', 'app.js'],
+  ['logout control', 'logoutBtn', 'auth.js']
+]) {
+  if (read(file).includes(token)) pass(label + ' hook exists');
+  else fail(label + ' hook is missing');
+}
+
+if (process.exitCode) process.exit(process.exitCode);
+console.log('All APEX regression checks passed.');
