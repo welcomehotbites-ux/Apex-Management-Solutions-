@@ -55,8 +55,6 @@ for (const [label, token, file] of [
   else fail(label + ' hook is missing');
 }
 
-if (process.exitCode) process.exit(process.exitCode);
-console.log('All APEX regression checks passed.');
 
 for (const [label, token, file] of [
   ['startup welcome animation', 'startup-splash-content', 'index.html'],
@@ -86,3 +84,33 @@ for (const [label, token, file] of [
   if (read(file).includes(token)) pass(label + ' hook exists');
   else fail(label + ' hook is missing');
 }
+
+const appSource = read('app.js');
+const authSource = read('auth.js');
+const cssSource = read('styles.css');
+for (const [label, token, source] of [
+  ['advance wallet engine', 'function processAdvancePayments()', appSource],
+  ['advance deposit mode', "if(mode==='advance')", appSource],
+  ['advance balance controls', 'data-advance-input', appSource],
+  ['advance wallet migration guard', 'advanceWalletV1', appSource],
+  ['record update deletion control', 'deleteSelectedPaymentsBtn', appSource],
+  ['advance balance restored after deleting an advance-funded payment', 'wallet.skippedDates.includes(payment.date)', appSource],
+  ['advance payment option', 'value="advance"', html],
+  ['record update interface', 'id="deleteSelectedPaymentsBtn"', html],
+  ['15-second background logout', 'BACKGROUND_LOGOUT_MS=15_000', authSource],
+  ['background/minimize detection', 'visibilitychange', authSource],
+  ['close/reload detection', 'pagehide', authSource],
+  ['background logout state reset on login', 'backgroundLogoutStarted=false', authSource],
+  ['blue and silver login border orbit', 'apexLoginClockwiseOrbit', cssSource],
+  ['continuous dashboard title shimmer', 'apexDashboardTitleShimmer', cssSource]
+]) {
+  if (source.includes(token)) pass(label + ' hook exists');
+  else fail(label + ' hook is missing');
+}
+if (!/count\s*<\s*1\)/.test(appSource) || /count\s*>\s*10/.test(appSource)) fail('Daily installment count still has an old 10-day limit');
+else pass('Daily installment count no longer has the old 10-day limit');
+if (html.includes('id="installmentCount" type="number" min="1" max="10"')) fail('HTML still caps installment count at 10 days');
+else pass('HTML installment count has no 10-day cap');
+
+if (process.exitCode) process.exit(process.exitCode);
+console.log('All APEX regression checks passed.');
