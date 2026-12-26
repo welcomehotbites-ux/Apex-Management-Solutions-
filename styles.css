@@ -69,8 +69,7 @@ body.app-locked .auth-card{width:100%;background:rgba(255,255,255,.97);border:1p
 }
 
 
-/* Keep the complete Apex wordmark visible and mask the clipped micro-tagline under the symbol. */
-.auth-logo-wrap{position:relative;width:min(100%,430px);margin:0 auto}
-.auth-logo-wrap:after{content:"";position:absolute;left:18.2%;top:72.5%;width:12.8%;height:11.5%;background:#fff;pointer-events:none}
-.auth-logo-wrap .auth-brand-logo{width:100%;height:auto;max-height:145px;object-fit:contain;object-position:center}
-@media(max-width:560px){.auth-logo-wrap{width:100%}.auth-logo-wrap:after{left:18.2%;top:72.5%;width:12.8%;height:11.5%}}
+/* Clean logo SVG already removes the micro-tagline. */
+.auth-logo-wrap{width:min(100%,430px);margin:0 auto}
+.auth-logo-wrap .auth-brand-logo{display:block;width:100%;height:auto;max-height:145px;object-fit:contain;object-position:center}
+@media(max-width:560px){.auth-logo-wrap{width:100%}.auth-logo-wrap .auth-brand-logo{max-height:125px}}
