@@ -326,7 +326,7 @@ body.app-locked .auth-card:after{
 @keyframes apexLoginClockwiseOrbit{to{transform:rotate(360deg)}}
 
 /* Elegant metallic shimmer on the dashboard's main title and Apex brand mark. */
-body.app-ready .hero h1{
+.hero h1{
   background:linear-gradient(100deg,#102b55 0%,#24558c 28%,#d8e8fa 46%,#ffffff 50%,#9bbde5 56%,#102b55 78%,#24558c 100%);
   background-size:240% 100%;background-position:100% 50%;
   -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -338,6 +338,6 @@ body.app-ready .hero h1{
 @keyframes apexDashboardTitleShimmer{0%,12%{background-position:100% 50%}65%,100%{background-position:0% 50%}}
 @keyframes apexBrandMarkFloat{0%,100%{transform:translateY(0);filter:drop-shadow(0 3px 7px #24558a35)}50%{transform:translateY(-2px);filter:drop-shadow(0 5px 12px #6c9fd866)}}
 @media(prefers-reduced-motion:reduce){
- body.app-locked .auth-card:after,body.app-ready .hero h1,.topbar .brand-logo{animation:none!important}
- body.app-ready .hero h1{background:none;color:#102b55;-webkit-text-fill-color:#102b55}
+ body.app-locked .auth-card:after,.hero h1,.topbar .brand-logo{animation:none!important}
+ .hero h1{background:none;color:#102b55;-webkit-text-fill-color:#102b55}
 }
