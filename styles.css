@@ -20,3 +20,27 @@ body.member-mode #paymentForm,body.member-mode #memberForm,body.member-mode #add
 
 /* Member accounts have no committee administration or cross-member navigation. */
 body.member-mode .tab[data-tab="committees"]{display:none!important}
+
+
+/* APEX login polish: refined entrance, navy/silver glow and gentle highlights. */
+.auth-gate{perspective:1000px;animation:apexGateIn .65s ease-out both}
+.auth-card{position:relative;isolation:isolate;overflow:hidden;animation:apexCardIn .8s cubic-bezier(.2,.75,.25,1) both;box-shadow:0 14px 38px #102b5520,0 0 0 1px #d9e2ef}
+.auth-card::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#d9e2ef 22%,#6f9bd8 50%,#d9e2ef 78%,transparent);background-size:220% 100%;animation:apexLoginShine 3.8s ease-in-out infinite}
+.auth-card::after{content:"";position:absolute;z-index:-1;width:180px;height:180px;top:-110px;inset-inline-end:-70px;border-radius:50%;background:radial-gradient(circle,#8fb4e455 0,transparent 70%);pointer-events:none}
+.auth-card h1{letter-spacing:.35px;text-shadow:0 2px 14px #2458a622}
+.auth-card input{transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease}
+.auth-card input:focus{outline:none;border-color:#4779bd;box-shadow:0 0 0 3px #4779bd22;transform:translateY(-1px)}
+.auth-card .primary{box-shadow:0 5px 14px #2458a633;transition:transform .2s ease,box-shadow .2s ease}
+.auth-card .primary:hover{transform:translateY(-2px);box-shadow:0 8px 18px #2458a644}
+@keyframes apexGateIn{from{opacity:0}to{opacity:1}}
+@keyframes apexCardIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes apexLoginShine{0%,100%{background-position:100% 0;opacity:.65}50%{background-position:0 0;opacity:1}}
+
+/* Folder/menu light sweep: slightly quicker, still soft and elegant. */
+.tabs .tab{position:relative;isolation:isolate;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tabs .tab::after{content:"";position:absolute;z-index:0;top:-35%;bottom:-35%;left:-55%;width:38%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#ffffff18 25%,#ffffffa8 50%,#ffffff18 75%,transparent);filter:blur(1px);pointer-events:none;animation:apexFolderLight 3.6s ease-in-out infinite}
+.tabs .tab>*{position:relative;z-index:1}
+.tabs .tab.active{box-shadow:0 4px 13px #2458a633}
+.tabs .tab:hover{transform:translateY(-1px);border-color:#8eacd2}
+@keyframes apexFolderLight{0%,12%{left:-55%;opacity:0}28%{opacity:.9}58%,100%{left:125%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.auth-gate,.auth-card,.auth-card::before,.tabs .tab::after{animation:none!important}.auth-card input,.auth-card .primary,.tabs .tab{transition:none!important}}
