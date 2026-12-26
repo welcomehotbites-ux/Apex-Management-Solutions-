@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102b55">
-  <meta name="description" content="Apex Committee Daily Management App">
+  <meta name="description" content="Apex Daily Committee Management App">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="apex-committee-app-icon.svg">
   <link rel="stylesheet" href="styles.css?v=17">
-  <title>Apex Committee Daily</title>
+  <title>APEX DAILY COMMITTEE</title>
 </head>
 <body>
-<div id="startupSplash" class="startup-splash" aria-label="Apex app loading"><img src="apex-committee-mark-only.svg?v=4" alt="Apex"></div>
+<div id="startupSplash" class="startup-splash" aria-label="APEX DAILY COMMITTEE loading"><img src="apex-committee-mark-only.svg?v=4" alt="Apex"></div>
 <header class="topbar" dir="ltr">
-  <img class="brand-logo" src="apex-committee-logo-clean.svg" alt="Apex Committee" onerror="this.style.display='none'">
+  <img class="brand-logo" src="apex-committee-logo-clean.svg" alt="APEX DAILY COMMITTEE" onerror="this.style.display='none'">
   <div class="top-actions">
     <select id="languageSelect" class="language-select" aria-label="Language">
       <option value="ur">اردو</option><option value="en">English</option>
@@ -24,7 +24,8 @@
   <section id="authGate" class="auth-gate">
     <div class="auth-card">
       <div class="auth-brand">
-        <div class="auth-logo-wrap"><img class="auth-brand-logo" src="apex-committee-logo-clean.svg" alt="Apex Committee" onerror="this.style.display='none'"></div>
+        <div class="auth-logo-wrap"><img class="auth-brand-logo" src="apex-committee-logo-clean.svg" alt="APEX DAILY COMMITTEE" onerror="this.style.display='none'"></div>
+        <h1 id="loginBrandName" class="auth-brand-name">APEX DAILY COMMITTEE</h1>
       </div>
       <div class="auth-heading">
         <span class="auth-lock" aria-hidden="true">🔒</span>
@@ -82,7 +83,7 @@
     <div id="adminUsersPanel" class="admin-users hidden"><h3>نیا User اکاؤنٹ بنائیں</h3><form id="createUserForm" class="stack-form"><label>نام<input id="newUserName" required></label><label>یوزر نیم<input id="newUsername" minlength="3" required></label><label>ای میل (یا فون نمبر)<input id="newUserEmail" type="email"></label><label>فون نمبر<input id="newUserPhone" inputmode="tel"></label><label class="check-line"><input id="manualPhoneVerified" type="checkbox"> Admin نے فون نمبر کی خود تصدیق کر لی ہے</label><label>عارضی پاس ورڈ<input id="newUserPassword" type="password" minlength="8" required></label><label>ممبر منتخب کریں<select id="newUserMember" required><option value="">پہلے ممبر منتخب کریں</option></select></label><button class="primary" type="submit">User بنائیں</button></form><div id="adminUserMessage" class="note"></div><h3>اکاؤنٹس کی فہرست</h3><div id="adminUserList"></div></div>
     <div class="reset-actions"><h3>Backup / Restore</h3><button id="backupDataBtn" type="button">Backup ڈاؤن لوڈ</button><label class="restore-label">Restore فائل منتخب کریں<input id="restoreDataFile" type="file" accept="application/json"></label></div><div class="reset-actions"><h3>ڈیٹا مینجمنٹ</h3><button id="resetSystemBtn" class="danger" type="button">Reset</button><button id="undoResetBtn" type="button" disabled>Undo</button><p class="note">Reset سے ادائیگیاں صفر ہوں گی، ممبرز اور بنیادی سیٹنگز برقرار رہیں گی۔ دوبارہ Reset کی تصدیق مستقل فائنل ہوگی۔</p></div>
   </section>
-  <footer><span>Developer: Moazzam Riaz</span><span>Apex Committee Daily</span></footer>
+  <footer><span>Developer: Moazzam Riaz</span><span>APEX DAILY COMMITTEE</span></footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script><script src="auth.js"></script><script src="app.js?v=18"></script>
