@@ -2,7 +2,7 @@
  const $=id=>document.getElementById(id); const msg=s=>{ $('authMessage').textContent=s; };
  if(!window.supabase || !window.APEX_SUPABASE_URL || !window.APEX_SUPABASE_PUBLISHABLE_KEY){document.body.classList.add('app-locked');msg('Supabase config load نہیں ہوئی؛ لاگ اِن کے بغیر ایپ نہیں کھولی جا سکتی۔ انٹرنیٹ اور Supabase connection چیک کریں۔');return;}
  const client=window.supabase.createClient(window.APEX_SUPABASE_URL,window.APEX_SUPABASE_PUBLISHABLE_KEY);
- window.apexSupabase=client;
+ window.apexSupabase=client; window.apexCanAdmin=()=>profile?.role==='admin';
  async function applyPublicBrand(brand){if(!brand||typeof brand!=='object')return;const name=String(brand.name||'APEX MANAGEMENT SOLUTIONS');const tagline=String(brand.tagline||'یوزر نیم، موبائل نمبر یا ای میل سے لاگ اِن کریں');const h=$('loginBrandName'),p=$('loginBrandTagline');if(h)h.textContent=name;if(p)p.textContent=tagline;if(brand.logo){const logo=document.querySelector('.brand-logo');if(logo)logo.src=brand.logo;}document.title=name;try{localStorage.setItem('apexPublicBrand',JSON.stringify(brand));}catch{}}
  async function refreshPublicBrand(){try{const {data,error}=await client.rpc('apex_get_public_brand');if(error)throw error;await applyPublicBrand(data||{});}catch{try{const cached=JSON.parse(localStorage.getItem('apexPublicBrand')||'null');if(cached)await applyPublicBrand(cached);}catch{}}}
  refreshPublicBrand();setInterval(refreshPublicBrand,30000); let orgId=null, profile=null, applyingCloud=false, syncTimer=null, localDirty=false, cloudResetPending=false;
