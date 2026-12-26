@@ -83,6 +83,19 @@
     </form>
     <h3 data-i18n="pendingToday">آج کی پینڈنگ قسطیں</h3><div id="pendingList"></div>
     <h3 data-i18n="recentCollections">حالیہ وصولیاں</h3><div id="paymentList"></div>
+  <div class="payment-delete-panel">
+    <h3 data-i18n="deleteMemberPaymentsTitle">ممبر کی مخصوص ادائیگیاں حذف کریں</h3>
+    <div class="stack-form">
+      <label><span data-i18n="deleteMemberSelect">ممبر منتخب کریں</span><select id="deletePaymentMember"></select></label>
+      <label><span data-i18n="deletePeriodType">ریکارڈ کی مدت</span><select id="deletePaymentMode"><option value="days" data-i18n="deleteLastDays">آخری منتخب دن</option><option value="range" data-i18n="deleteDateRange">تاریخ سے تاریخ تک</option><option value="months" data-i18n="deleteSelectedMonths">سال کے منتخب مہینے</option></select></label>
+      <div id="deleteDaysFields"><label><span data-i18n="deleteDaysCount">کتنے دن؟</span><input id="deleteDaysCount" type="number" min="1" max="3660" value="1"></label><label><span data-i18n="deleteThroughDate">کس تاریخ تک؟</span><input id="deleteThroughDate" type="date"></label></div>
+      <div id="deleteRangeFields" class="hidden"><label><span data-i18n="deleteFromDate">شروع کی تاریخ</span><input id="deleteFromDate" type="date"></label><label><span data-i18n="deleteToDate">آخری تاریخ</span><input id="deleteToDate" type="date"></label></div>
+      <div id="deleteMonthsFields" class="hidden"><label><span data-i18n="deleteYear">سال منتخب کریں</span><input id="deleteYear" type="number" min="2000" max="2100"></label><label><span data-i18n="deleteMonths">مہینے منتخب کریں (ایک یا زیادہ)</span><select id="deleteMonths" multiple size="6"><option value="01" data-i18n="monthJan">جنوری</option><option value="02" data-i18n="monthFeb">فروری</option><option value="03" data-i18n="monthMar">مارچ</option><option value="04" data-i18n="monthApr">اپریل</option><option value="05" data-i18n="monthMay">مئی</option><option value="06" data-i18n="monthJun">جون</option><option value="07" data-i18n="monthJul">جولائی</option><option value="08" data-i18n="monthAug">اگست</option><option value="09" data-i18n="monthSep">ستمبر</option><option value="10" data-i18n="monthOct">اکتوبر</option><option value="11" data-i18n="monthNov">نومبر</option><option value="12" data-i18n="monthDec">دسمبر</option></select></label><small class="muted" data-i18n="deleteMonthsHelp">ایک یا کئی مہینے منتخب کرنے کے لیے فہرست میں منتخب کریں۔</small></div>
+      <button type="button" id="deleteSelectedPaymentsBtn" class="danger" data-i18n="deleteSelectedPayments">منتخب ریکارڈ حذف کریں</button>
+      <p class="note" data-i18n="deletePaymentsSafety">صرف منتخب ممبر اور منتخب مدت کی ادائیگیاں حذف ہوں گی۔ پہلے تصدیق مانگی جائے گی۔</p>
+    </div>
+  </div>
+
   </section>
   <section id="committees" class="panel hidden"><h2 data-i18n="committeeManagement">کمیٹی مینجمنٹ</h2>
     <form id="committeeForm" class="stack-form"><label><span data-i18n="committeeNameLabel">کمیٹی کا نام</span><input id="committeeName" required></label><label><span data-i18n="selectMembersLabel">ممبرز منتخب کریں</span><select id="committeeMembers" multiple size="5" required></select></label><label><span data-i18n="turnOrderLabel">باری کا طریقہ</span><select id="committeeOrder"><option value="fixed" data-i18n="fixedOrder">مقررہ ترتیب</option><option value="draw" data-i18n="randomDraw">قرعہ اندازی</option></select></label><button class="primary" type="submit" data-i18n="createCommittee">کمیٹی بنائیں</button></form><div id="committeeList"></div>
