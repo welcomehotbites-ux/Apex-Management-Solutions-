@@ -298,3 +298,10 @@ body.viewer-mode .member-daily-status,body.member-mode .member-daily-status,body
 .payment-status-label{display:inline-flex;align-items:center;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:800}
 .payment-status-label.is-paid{background:#e7f8ed;color:#16723b}
 .payment-status-label.is-unpaid{background:#fff0f0;color:#a32929}
+
+/* Strong, explicit Paid/Unpaid colors and editable advance wallet controls. */
+.member-daily-status{display:inline-flex!important;visibility:visible!important;opacity:1!important;gap:6px;}
+.member-daily-status .payment-status-btn{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;min-width:76px;border:1px solid #cbd5e1!important;background:#f4f6f9!important;color:#475569!important;font-weight:800!important;}
+.member-daily-status .payment-status-btn.is-paid{background:#dcfce7!important;color:#166534!important;border-color:#86efac!important;}
+.member-daily-status .payment-status-btn.is-unpaid{background:#fee2e2!important;color:#991b1b!important;border-color:#fca5a5!important;}
+.member-advance-box input{min-width:110px;}
