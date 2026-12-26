@@ -55,6 +55,7 @@
      const {data:publicBrand}=await client.rpc('apex_get_public_brand'); if(publicBrand)ownData.brand=publicBrand;
      applyingCloud=true; localStorage.setItem('apexData',JSON.stringify(ownData)); applyingCloud=false;
    }
+   backgroundLogoutExpired=false;backgroundLogoutStarted=false;try{localStorage.removeItem(BACKGROUND_SINCE_KEY);}catch{}
    showApp(true);if(profile.role==='admin'&&navigator.onLine){loadAdminUsers();populateMemberChoices();}
    if(profile.role==='admin'&&navigator.onLine)client.channel('apex-state-'+orgId).on('postgres_changes',{event:'UPDATE',schema:'public',table:'apex_app_state',filter:'org_id=eq.'+orgId},payload=>{if(payload.new?.data){cloudResetPending=!!payload.new.reset_pending;$('undoResetBtn').disabled=!cloudResetPending;applyingCloud=true;localStorage.setItem('apexData',JSON.stringify(payload.new.data));applyingCloud=false;if(typeof window.render==='function')window.render();}}).subscribe();
  }
