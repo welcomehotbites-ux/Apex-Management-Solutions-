@@ -339,17 +339,25 @@ body.app-locked .auth-card>*{position:relative;z-index:1}
 }
 
 
-/* Dashboard title: solid black, bold, with no metallic gradient or animation. */
+/* Dashboard title: continuously running navy-blue and silver shimmer. */
 .hero h1{
-  color:#000!important;
-  -webkit-text-fill-color:#000!important;
+  background:linear-gradient(100deg,#102b55 0%,#24558c 28%,#d8e8fa 46%,#ffffff 50%,#9bbde5 56%,#102b55 78%,#24558c 100%)!important;
+  background-size:240% 100%!important;
+  background-position:100% 50%;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
   -webkit-text-stroke:0!important;
-  background:none!important;
   text-shadow:none!important;
   font-weight:900!important;
   letter-spacing:.25px;
-  animation:none!important;
-  filter:none!important;
+  animation:apexDashboardTitleShimmer 5.2s ease-in-out infinite!important;
+  filter:drop-shadow(0 2px 3px #102b5518);
 }
-
+@keyframes apexDashboardTitleShimmer{
+  0%,12%{background-position:100% 50%}
+  65%,100%{background-position:0% 50%}
+}
+/* Keep the dashboard title shimmer active even when device reduced-motion is enabled. */
 .install-share-settings{border:1px solid #dbe3ee;border-radius:13px;padding:15px;margin:0 0 18px;background:linear-gradient(145deg,#fff,#f7f9fc);display:grid;gap:10px}.install-share-settings h3{margin:0!important}.install-share-settings label{display:grid;gap:6px}.install-share-settings input{width:100%;direction:ltr;text-align:left}.install-share-actions{display:flex;gap:8px;flex-wrap:wrap}.install-share-actions button{min-width:130px}
