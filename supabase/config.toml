@@ -1,7 +1,7 @@
 project_id = "apex-management-solutions"
 
 [functions.admin-create-user]
-verify_jwt = true
+verify_jwt = false
 
 [functions.login-with-username]
 verify_jwt = false
