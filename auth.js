@@ -60,7 +60,7 @@
    if(profile.role==='admin'&&navigator.onLine)client.channel('apex-state-'+orgId).on('postgres_changes',{event:'UPDATE',schema:'public',table:'apex_app_state',filter:'org_id=eq.'+orgId},payload=>{if(payload.new?.data){cloudResetPending=!!payload.new.reset_pending;$('undoResetBtn').disabled=!cloudResetPending;applyingCloud=true;localStorage.setItem('apexData',JSON.stringify(payload.new.data));applyingCloud=false;if(typeof window.render==='function')window.render();}}).subscribe();
  }
  $('logoutBtn')?.addEventListener('click',async()=>{const btn=$('logoutBtn');btn.disabled=true;try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;msg(tr('loginSuccess'));}catch(e){msg(e.message||tr('loginFailed'));}finally{btn.disabled=false;}});
- const BACKGROUND_LOGOUT_MS=90_000;
+ const BACKGROUND_LOGOUT_MS=15_000;
  const BACKGROUND_SINCE_KEY='apexBackgroundSince';
  let backgroundLogoutExpired=false,backgroundLogoutStarted=false;
  function markBackgroundStart(){try{if(!localStorage.getItem(BACKGROUND_SINCE_KEY))localStorage.setItem(BACKGROUND_SINCE_KEY,String(Date.now()));}catch{}}
