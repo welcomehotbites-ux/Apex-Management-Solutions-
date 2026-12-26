@@ -72,7 +72,7 @@ function processAdvancePayments(){
    if(!(due>0))break;
    // If the remaining advance cannot cover the full installment, leave this date pending.
    // Do not retry it automatically later or create a paid record from an exhausted wallet.
-   if(remaining<due){advance.lastProcessedDate=cursor;changed=true;break;}
+   if(remaining<due){if(cursor<currentDay){advance.lastProcessedDate=cursor;changed=true;cursor=dateAfter(cursor,1);continue;}break;}
    const existing=data.payments.find(p=>p.memberId===advance.memberId&&p.date===cursor);
    if(existing&&existing.status!=='unpaid'&&existing.source!=='advance'){advance.lastProcessedDate=cursor;changed=true;cursor=dateAfter(cursor,1);continue;}
    if(existing){existing.status='paid';existing.source='advance';existing.advanceId=advance.id;existing.amount=due;}
