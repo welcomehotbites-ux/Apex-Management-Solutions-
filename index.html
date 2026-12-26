@@ -22,11 +22,11 @@
 </header>
   <section id="authGate" class="auth-gate">
     <div class="auth-card">
-      <h1>APEX MANAGEMENT SOLUTIONS</h1>
-      <p>یوزر نیم، موبائل نمبر یا ای میل سے لاگ اِن کریں</p>
+      <h1 id="loginBrandName">APEX MANAGEMENT SOLUTIONS</h1>
+      <p id="loginBrandTagline">یوزر نیم، موبائل نمبر یا ای میل سے لاگ اِن کریں</p>
       <form id="loginForm" class="stack-form">
-        <label>یوزر نیم / موبائل نمبر / ای میل<input id="loginIdentifier" autocomplete="username" required></label>
-        <label>پاس ورڈ<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+        <label>یوزر نیم / موبائل نمبر / ای میل<input id="loginIdentifier" autocomplete="username" placeholder="Enter your mobile number, username or email" required></label>
+        <label>پاس ورڈ<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
         <button class="primary" type="submit">Login</button>
       </form>
       <div class="auth-links"><button type="button" id="forgotPasswordBtn">Forgot Password?</button><button type="button" id="forgotUsernameBtn">Forgot Username?</button></div>
@@ -38,7 +38,6 @@
           <button class="primary" type="submit">Admin اکاؤنٹ بنائیں</button>
         </form>
       </details>
-      <div id="otpPanel" class="hidden"><label>تصدیقی کوڈ<input id="otpCode" inputmode="numeric" autocomplete="one-time-code"></label><button id="verifyOtpBtn" type="button">تصدیق کریں</button></div>
       <div id="recoveryPanel" class="hidden"><label>نیا پاس ورڈ<input id="recoveryPassword" type="password" minlength="8"></label><button id="saveNewPasswordBtn" type="button">نیا پاس ورڈ محفوظ کریں</button></div>
     </div>
   </section>
