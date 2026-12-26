@@ -66,7 +66,7 @@ function processAdvancePayments(){
   let remaining=Number(advance.remainingAmount??advance.depositAmount??0);
   if(!(remaining>0)||!advance.startDate)continue;
   let cursor=advance.lastProcessedDate?dateAfter(advance.lastProcessedDate,1):advance.startDate;
-  while(cursor<=currentDay&&remaining>0){
+  while(cursor<=currentDay){
    if(advance.deductions.some(d=>d.date===cursor)||advance.skippedDates.includes(cursor)){advance.lastProcessedDate=cursor;changed=true;cursor=dateAfter(cursor,1);continue;}
    const due=Number(currentAmount(cursor)||0);
    if(!(due>0))break;
