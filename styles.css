@@ -308,3 +308,31 @@ body.app-locked .auth-card>*{position:relative;z-index:1}
 .startup-splash-content.startup-mark-only{width:100%;min-height:100%;padding:0;justify-content:center;}
 .startup-mark-only .startup-logo-frame{width:clamp(220px,62vw,340px);}
 .startup-mark-only .startup-logo-frame img{width:82%;height:82%;}
+
+
+/* Startup splash uses the same full APEX logo as the starter/login brand. */
+.startup-brand-frame{
+  width:min(88vw,480px);
+  aspect-ratio:1200/352;
+  height:auto;
+  border-radius:22px;
+  background:linear-gradient(145deg,#fff,#edf2f8);
+  border:1px solid #c8d3e2;
+  box-shadow:0 18px 48px #102b5520,inset 0 2px 8px #fff;
+  animation:apexLogoFloat 2.8s ease-in-out infinite;
+}
+.startup-brand-frame:before{display:none}
+.startup-brand-frame img{
+  width:94%;
+  height:88%;
+  max-height:none;
+  object-fit:contain;
+  filter:drop-shadow(0 6px 12px #102b5518);
+}
+.startup-brand-content .startup-kicker{margin-top:22px}
+.startup-brand-content .startup-title{margin-top:8px}
+.startup-brand-content .startup-subtitle{margin-top:8px}
+@media(max-width:420px){
+  .startup-brand-frame{width:90vw;border-radius:17px}
+  .startup-brand-content{padding:18px 12px}
+}
