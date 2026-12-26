@@ -73,10 +73,10 @@
   <section id="collection" class="panel hidden"><h2 data-i18n="dailyCollection">روزانہ قسط جمع کریں</h2>
     <form id="paymentForm" class="stack-form">
       <label><span data-i18n="member">ممبر</span><select id="paymentMember" required></select></label>
-      <label><span data-i18n="paymentType">ادائیگی کی قسم</span><select id="paymentMode"><option value="daily" data-i18n="dailyPayment">روزانہ / چند دن</option><option value="month" data-i18n="monthlyAdvance">پورے مہینے کی ایڈوانس</option></select></label>
+      <label><span data-i18n="paymentType">ادائیگی کی قسم</span><select id="paymentMode"><option value="daily" data-i18n="dailyPayment">روزانہ / چند دن</option><option value="advance" data-i18n="advanceMode">پیشگی رقم جمع کریں</option><option value="month" data-i18n="monthlyAdvance">پورے مہینے کی ایڈوانس</option></select></label>
       <label id="amountLabel"><span data-i18n="amountRupees">رقم (روپے)</span><input id="paymentAmount" type="number" min="1" step="1" required></label>
       <label id="dateLabel"><span data-i18n="date">پہلی قسط کی تاریخ</span><input id="paymentDate" type="date" required></label>
-      <label id="countLabel"><span data-i18n="installmentCount">قسطوں کی تعداد (1 سے 10 دن)</span><input id="installmentCount" type="number" min="1" max="10" step="1" value="1" required></label>
+      <label id="countLabel"><span data-i18n="installmentCount">قسطوں کی تعداد (1 سے 10 دن)</span><input id="installmentCount" type="number" min="1" step="1" value="1" required></label>
       <label id="monthLabel" class="hidden"><span data-i18n="selectMonth">مہینہ منتخب کریں</span><input id="paymentMonth" type="month"></label>
       <p id="monthEstimate" class="note hidden"></p>
       <button class="primary" type="submit" data-i18n="saveInstallment">قسط محفوظ کریں</button>
