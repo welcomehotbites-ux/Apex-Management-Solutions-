@@ -84,3 +84,20 @@ body.app-locked .auth-card{width:100%;background:rgba(255,255,255,.97);border:1p
 .startup-splash.startup-splash-hidden{opacity:0;visibility:hidden;pointer-events:none}
 
 .auth-brand-name{margin:12px 0 0;text-align:center;color:#102b55;font-size:clamp(18px,4vw,24px);font-weight:800;letter-spacing:.4px;line-height:1.25}
+
+
+/* Clear, large dashboard navigation: no sideways scrolling or clipped tabs. */
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;margin:18px 0 14px;overflow:visible;}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:94px;padding:12px 8px;border:1px solid #cbd8e8;border-radius:14px;background:linear-gradient(180deg,#fff 0%,#f4f7fc 100%);font-size:14px;font-weight:800;line-height:1.35;white-space:normal;box-shadow:0 3px 10px #102b550d;}
+.tab:before{display:block;font-size:30px;line-height:1.1;filter:drop-shadow(0 2px 2px #102b5518)}
+.tab[data-tab="members"]:before{content:"👥"}.tab[data-tab="collection"]:before{content:"💳"}.tab[data-tab="committees"]:before{content:"📁"}.tab[data-tab="reports"]:before{content:"📊"}.tab[data-tab="backup"]:before{content:"🗂️"}.tab[data-tab="settings"]:before{content:"⚙️"}
+.tab.active{background:linear-gradient(145deg,#2458a6,#102b55);color:#fff;border-color:#102b55;box-shadow:0 5px 14px #102b5530;}
+.backup-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px;align-items:stretch;}
+.backup-actions>button,.backup-actions .restore-label{min-height:72px;padding:14px;border-radius:12px;font-size:15px;font-weight:750;}
+.backup-actions .restore-label{display:grid;gap:8px;background:#f4f7fc;border:1px dashed #9eb2cc;}
+.backup-actions .restore-label input{width:100%;font-size:13px;}
+.member-contact{display:grid;gap:4px;min-width:0}.member-contact small{overflow-wrap:anywhere;color:#64748b}
+.member-actions .whatsapp-action{background:#e9f8ef;color:#116b39;border-color:#b8e5c8;font-weight:750;font-size:13px;padding:9px 11px;}
+.whatsapp-action{white-space:normal}
+body.member-mode .admin-only,body.staff-mode .admin-only,body.viewer-mode .admin-only{display:none!important}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tab{min-height:88px;font-size:14px;padding:10px 6px}.tab:before{font-size:32px}.backup-actions{grid-template-columns:1fr}.member{gap:10px}.member-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.member-actions button{min-width:0;white-space:normal}.member-actions button[data-remove]{grid-column:1/-1}}
