@@ -1,5 +1,5 @@
-const CACHE='apex-pwa-v16';
-const ASSETS=['./','./index.html','./styles.css','./app.js','./auth.js','./supabase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apex-committee-logo-clean.svg','./apex-committee-app-icon.svg'];
+const CACHE='apex-pwa-v17';
+const ASSETS=['./','./index.html','./styles.css','./app.js','./auth.js','./supabase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apex-committee-logo-clean.svg','./apex-committee-app-icon.svg','./apex-committee-mark-only.svg'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',event=>{
