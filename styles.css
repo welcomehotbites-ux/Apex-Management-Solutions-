@@ -73,3 +73,9 @@ body.app-locked .auth-card{width:100%;background:rgba(255,255,255,.97);border:1p
 .auth-logo-wrap{width:min(100%,430px);margin:0 auto}
 .auth-logo-wrap .auth-brand-logo{display:block;width:100%;height:auto;max-height:145px;object-fit:contain;object-position:center}
 @media(max-width:560px){.auth-logo-wrap{width:100%}.auth-logo-wrap .auth-brand-logo{max-height:125px}}
+
+
+/* Centered mark-only startup screen; login branding remains unchanged. */
+.startup-splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#f3f6fb;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}
+.startup-splash img{display:block;width:min(68vw,340px);height:auto;max-height:68vh;object-fit:contain}
+.startup-splash.startup-splash-hidden{opacity:0;visibility:hidden;pointer-events:none}
