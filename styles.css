@@ -75,10 +75,10 @@ body.app-locked .auth-card{width:100%;background:rgba(255,255,255,.97);border:1p
 @media(max-width:560px){.auth-logo-wrap{width:100%}.auth-logo-wrap .auth-brand-logo{max-height:125px}}
 
 
-/* Apex branded startup screen: centered mark with navy, royal-blue and gold accents. */
-.startup-splash{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#ffffff 0%,#f3f8ff 52%,#dceaff 100%);opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}
+/* Apex startup screen: original white, navy and silver brand palette. */
+.startup-splash{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#ffffff 0%,#f7f9fc 58%,#d9e2ef 100%);opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}
 .startup-splash:before,.startup-splash:after{content:"";position:absolute;left:-18%;width:136%;height:23%;pointer-events:none;transform:rotate(-14deg);border-radius:50%}
-.startup-splash:before{top:-11%;background:linear-gradient(165deg,#08265e 0%,#0758ba 43%,#f5ad17 44%,#ffd45a 48%,#eaf3ff 49%,#d9eaff 100%);filter:drop-shadow(0 8px 12px #123e7b22)}
-.startup-splash:after{bottom:-12%;background:linear-gradient(165deg,#eaf3ff 0%,#d9eaff 39%,#f6b51b 40%,#ffdc65 43%,#0759bd 44%,#092b69 100%);filter:drop-shadow(0 -8px 12px #123e7b22)}
-.startup-splash img{position:relative;z-index:1;display:block;width:min(62vw,310px);height:auto;max-height:52vh;object-fit:contain;filter:drop-shadow(0 16px 22px #123e7b25)}
+.startup-splash:before{top:-11%;background:linear-gradient(165deg,#102b55 0%,#2458a6 48%,#d9e2ef 49%,#f7f9fc 100%);filter:drop-shadow(0 8px 12px #102b5522)}
+.startup-splash:after{bottom:-12%;background:linear-gradient(165deg,#f7f9fc 0%,#d9e2ef 49%,#2458a6 50%,#102b55 100%);filter:drop-shadow(0 -8px 12px #102b5522)}
+.startup-splash img{position:relative;z-index:1;display:block;width:min(62vw,310px);height:auto;max-height:52vh;object-fit:contain;filter:drop-shadow(0 16px 22px #102b5525)}
 .startup-splash.startup-splash-hidden{opacity:0;visibility:hidden;pointer-events:none}
