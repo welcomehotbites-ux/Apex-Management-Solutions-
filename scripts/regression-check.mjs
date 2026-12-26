@@ -42,5 +42,18 @@ for (const [label, token, file] of [
   else fail(label + ' hook is missing');
 }
 
+
+for (const [label, token, file] of [
+  ['member deletion choices', 'data-delete-mode', 'index.html'],
+  ['payment name snapshots', 'memberNameSnapshot', 'app.js'],
+  ['daily collection analytics', 'dailyCollectionChart', 'index.html'],
+  ['payment overview analytics', 'paymentOverviewChart', 'index.html'],
+  ['monthly collection trend', 'monthlyGrowthChart', 'index.html'],
+  ['analytics renderer', 'renderAnalytics', 'app.js']
+]) {
+  if (read(file).includes(token)) pass(label + ' hook exists');
+  else fail(label + ' hook is missing');
+}
+
 if (process.exitCode) process.exit(process.exitCode);
 console.log('All APEX regression checks passed.');
