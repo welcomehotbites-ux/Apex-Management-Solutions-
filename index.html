@@ -7,11 +7,20 @@
   <meta name="description" content="Apex Daily Committee Management App">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="apex-committee-app-icon.svg">
-  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="styles.css?v=25">
   <title>APEX DAILY COMMITTEE</title>
 </head>
 <body>
-<div id="startupSplash" class="startup-splash" aria-label="APEX DAILY COMMITTEE loading"><img src="apex-committee-mark-only.svg?v=4" alt="Apex"></div>
+<div id="startupSplash" class="startup-splash" aria-label="APEX DAILY COMMITTEE welcome">
+  <div class="startup-orbit startup-orbit-one"></div><div class="startup-orbit startup-orbit-two"></div>
+  <div class="startup-splash-content">
+    <div class="startup-logo-frame"><img src="apex-committee-mark-only.svg?v=4" alt="Apex"></div>
+    <span class="startup-kicker" data-startup-ur="خوش آمدید" data-startup-en="WELCOME"></span>
+    <h1 class="startup-title" data-startup-ur="APEX DAILY COMMITTEE" data-startup-en="APEX DAILY COMMITTEE"></h1>
+    <p class="startup-subtitle" data-startup-ur="آپ کے اعتماد کا ڈیجیٹل ساتھی" data-startup-en="Your trusted committee management companion"></p>
+    <span class="startup-loader" aria-hidden="true"><i></i><i></i><i></i></span>
+  </div>
+</div>
 <header class="topbar" dir="ltr">
   <img class="brand-logo" src="apex-committee-logo-clean.svg" alt="APEX DAILY COMMITTEE" onerror="this.style.display='none'">
   <div class="top-actions">
@@ -92,6 +101,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script><script src="auth.js?v=6"></script><script src="app.js?v=31"></script>
 <script>
-(()=>{const splash=document.getElementById("startupSplash");if(!splash)return;const hide=()=>{splash.classList.add("startup-splash-hidden");setTimeout(()=>splash.remove(),450)};window.addEventListener("load",()=>setTimeout(hide,1100),{once:true});setTimeout(hide,4000)})();
+(()=>{const splash=document.getElementById("startupSplash");if(!splash)return;const language=localStorage.getItem("apexLanguage")==="en"?"en":"ur";splash.querySelectorAll("[data-startup-"+language+"]").forEach(el=>{el.textContent=el.getAttribute("data-startup-"+language)});const hide=()=>{if(!splash.isConnected)return;splash.classList.add("startup-splash-hidden");setTimeout(()=>splash.remove(),500)};window.addEventListener("load",()=>setTimeout(hide,2150),{once:true});setTimeout(hide,5000)})();
 </script>
 </body></html>
