@@ -18,7 +18,7 @@ Deno.serve(async (req) => {
   const username = String(body.username || '').trim(); const email = String(body.email || '').trim().toLowerCase();
   const phone = String(body.phone || '').trim(); const password = String(body.password || ''); const displayName = String(body.display_name || username).trim();
   const role = 'member'; const memberId = String(body.member_id || '').trim(); const manualPhoneVerified = body.manual_phone_verified === true;
-  if (!memberId || username.length < 3 || username.length > 40 || !/^[a-zA-Z0-9._-]+$/.test(username) || password.length < 8 || (!email && !phone) || (phone && !/^\+?[0-9]{8,15}$/.test(phone))) return reply({ error: 'Use a 3–40 character username (letters, numbers, dot, underscore, hyphen), password (8+), and a valid email or phone.' }, 400);
+  if (!memberId || username.length < 3 || username.length > 40 || !/^[a-zA-Z0-9._-]+$/.test(username) || password.length < 8 || (!email && !phone) || (phone && !/^\+?[0-9]{8,15}$/.test(phone)) || (!email && phone && !manualPhoneVerified)) return reply({ error: 'Use a 3–40 character username (letters, numbers, dot, underscore, hyphen), password (8+), and a valid email or phone.' }, 400);
   const { data: existing } = await admin.from('apex_profiles').select('user_id').ilike('username', username).maybeSingle();
   if (existing) return reply({ error: 'This username is already in use.' }, 409);
   const { data: state } = await admin.from('apex_app_state').select('data').eq('org_id', profile.org_id).single();
