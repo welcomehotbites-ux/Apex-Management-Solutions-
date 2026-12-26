@@ -55,6 +55,19 @@ for (const [label, token, file] of [
   else fail(label + ' hook is missing');
 }
 
+
+const appSource = read('app.js');
+if (/while\\s*\\(\\s*cursor\\s*<=\\s*currentDay/.test(appSource)) pass('advance deductions include the current day');
+else fail('advance deductions must include the current day');
+if (!/wallet\\.lastProcessedDate\\s*=\\s*today\\(\\)/.test(appSource)) pass('editing advance balance does not skip today's deduction');
+else fail('editing advance balance must not skip today's deduction');
+if (appSource.includes('if(remaining<due){advance.lastProcessedDate=cursor;changed=true;break;}')) pass('insufficient advance remains pending without partial deduction');
+else fail('insufficient advance protection is missing');
+
+const authSource = read('auth.js');
+if (authSource.includes('BACKGROUND_LOGOUT_MS=90_000') && authSource.includes('visibilitychange') && authSource.includes('pagehide')) pass('background timeout logout is wired for minimize and close');
+else fail('90-second background logout hooks are missing');
+
 if (process.exitCode) process.exit(process.exitCode);
 console.log('All APEX regression checks passed.');
 
