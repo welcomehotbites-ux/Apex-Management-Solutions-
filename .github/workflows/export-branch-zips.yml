@@ -1,9 +1,7 @@
 name: Export all remaining branch source ZIPs
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 permissions:
   contents: read
