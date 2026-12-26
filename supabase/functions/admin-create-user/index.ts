@@ -17,14 +17,14 @@ Deno.serve(async (req) => {
   try { body = await req.json(); } catch { return reply({ error: 'Invalid JSON' }, 400); }
   const username = String(body.username || '').trim(); const email = String(body.email || '').trim().toLowerCase();
   const phone = String(body.phone || '').trim(); const password = String(body.password || ''); const displayName = String(body.display_name || username).trim();
-  const role = 'member'; const memberId = String(body.member_id || '').trim();
+  const role = 'member'; const memberId = String(body.member_id || '').trim(); const manualPhoneVerified = body.manual_phone_verified === true;
   if (!memberId || username.length < 3 || username.length > 40 || !/^[a-zA-Z0-9._-]+$/.test(username) || password.length < 8 || (!email && !phone) || (phone && !/^\+?[0-9]{8,15}$/.test(phone))) return reply({ error: 'Use a 3–40 character username (letters, numbers, dot, underscore, hyphen), password (8+), and a valid email or phone.' }, 400);
   const { data: existing } = await admin.from('apex_profiles').select('user_id').ilike('username', username).maybeSingle();
   if (existing) return reply({ error: 'This username is already in use.' }, 409);
   const { data: state } = await admin.from('apex_app_state').select('data').eq('org_id', profile.org_id).single();
   const memberExists = Array.isArray(state?.data?.members) && state.data.members.some((m: {id?: string}) => String(m.id) === memberId);
   if (!memberExists) return reply({ error: 'Select a valid member from this organization.' }, 400);
-  const { data: created, error } = await admin.auth.admin.createUser({ email: email || undefined, phone: phone || undefined, password, email_confirm: !!email, phone_confirm: false, user_metadata: { username } });
+  const { data: created, error } = await admin.auth.admin.createUser({ email: email || undefined, phone: phone || undefined, password, email_confirm: !!email, phone_confirm: !!phone && manualPhoneVerified, user_metadata: { username } });
   if (error || !created.user) return reply({ error: error?.message || 'Could not create user' }, 400);
   const { error: insertError } = await admin.from('apex_profiles').insert({ user_id: created.user.id, org_id: profile.org_id, username, display_name: displayName, phone: phone || null, role, member_id: memberId });
   if (insertError) { await admin.auth.admin.deleteUser(created.user.id); return reply({ error: insertError.message }, 400); }
