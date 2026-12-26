@@ -3,6 +3,7 @@ name: Deploy APEX DAILY COMMITTEE to GitHub Pages
 on:
   push:
     branches:
+      - main
       - welcomehotbites-ux-patch-1apex-final-update
   workflow_dispatch:
 
