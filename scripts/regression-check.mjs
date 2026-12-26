@@ -66,9 +66,9 @@ else fail('insufficient advance protection is missing');
 
 const authSource = read('auth.js');
 if (authSource.includes('BACKGROUND_LOGOUT_MS=90_000') && authSource.includes('visibilitychange') && authSource.includes('pagehide')) pass('background timeout logout is wired for minimize and close');
+else fail('90-second background logout hooks are missing');
 if (authSource.includes('backgroundLogoutExpired=false;backgroundLogoutStarted=false')) pass('background timeout state resets after login');
 else fail('background timeout state must reset after a new login');
-else fail('90-second background logout hooks are missing');
 
 if (process.exitCode) process.exit(process.exitCode);
 console.log('All APEX regression checks passed.');
