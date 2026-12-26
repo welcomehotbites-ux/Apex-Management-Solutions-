@@ -310,18 +310,23 @@ body.viewer-mode .member-daily-status,body.member-mode .member-daily-status,body
 .member-daily-status .payment-status-btn.is-paid[data-member-status="paid"],.member-daily-status .payment-status-btn.is-unpaid[data-member-status="unpaid"]{box-shadow:inset 0 0 0 1px currentColor,0 2px 7px #102b5518;}
 
 
-/* Final polish: a clearly visible clockwise light orbit around the complete login card. */
+/* Perimeter-only blue and silver orbit: the animated gradient moves, never the card layer. */
+@property --apex-login-angle{
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
 body.app-locked .auth-card{position:relative;isolation:isolate}
 body.app-locked .auth-card:after{
-  content:"";position:absolute;inset:2px;border-radius:inherit;padding:3px;
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;
   pointer-events:none;z-index:2;
-  background:conic-gradient(from 0deg,transparent 0deg,transparent 245deg,#7eb5ff 278deg,#ffffff 300deg,#9fcaff 316deg,transparent 340deg,transparent 360deg);
+  background:conic-gradient(from var(--apex-login-angle),transparent 0deg 292deg,#477fc5 306deg,#a9c7e8 316deg,#f8fcff 326deg,#8abaff 338deg,#dcecff 346deg,transparent 360deg);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;
-  filter:drop-shadow(0 0 5px #76adff) drop-shadow(0 0 10px #b9d8ff);
+  filter:drop-shadow(0 0 4px #6ba5f2) drop-shadow(0 0 9px #b9d8ff);
   animation:apexLoginClockwiseOrbit 4.6s linear infinite;
 }
-@keyframes apexLoginClockwiseOrbit{to{transform:rotate(360deg)}}
+@keyframes apexLoginClockwiseOrbit{from{--apex-login-angle:0deg}to{--apex-login-angle:360deg}}
 
 /* Elegant metallic shimmer on the dashboard's main title and Apex brand mark. */
 .hero h1{
