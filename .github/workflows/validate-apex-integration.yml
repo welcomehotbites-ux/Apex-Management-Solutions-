@@ -1,0 +1,25 @@
+name: Validate APEX integration branch
+
+on:
+  push:
+    branches:
+      - final-integration-review-2026-12-27
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: final-integration-review-2026-12-27
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run APEX regression checks
+        run: node scripts/regression-check.mjs
