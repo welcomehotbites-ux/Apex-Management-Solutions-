@@ -305,3 +305,8 @@ body.viewer-mode .member-daily-status,body.member-mode .member-daily-status,body
 .member-daily-status .payment-status-btn.is-paid{background:#dcfce7!important;color:#166534!important;border-color:#86efac!important;}
 .member-daily-status .payment-status-btn.is-unpaid{background:#fee2e2!important;color:#991b1b!important;border-color:#fca5a5!important;}
 .member-advance-box input{min-width:110px;}
+
+/* The Paid action is always green and the Unpaid action is always red. */
+.member-daily-status .payment-status-btn[data-member-status="paid"]{background:#dcfce7!important;color:#166534!important;border-color:#86efac!important;}
+.member-daily-status .payment-status-btn[data-member-status="unpaid"]{background:#fee2e2!important;color:#991b1b!important;border-color:#fca5a5!important;}
+.member-daily-status .payment-status-btn.is-paid[data-member-status="paid"],.member-daily-status .payment-status-btn.is-unpaid[data-member-status="unpaid"]{box-shadow:inset 0 0 0 1px currentColor,0 2px 7px #102b5518;}
