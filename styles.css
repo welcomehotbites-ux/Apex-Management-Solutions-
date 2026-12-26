@@ -279,22 +279,27 @@ body.app-locked .auth-card>*{position:relative;z-index:1}
 .analytics-grid .analytics-card.is-hidden{display:none}
 
 
-/* Dashboard brand heading: stronger, clearer type with a gentle premium bounce. */
+/* Dashboard brand heading: extra-bold metallic navy lettering with a refined shine-and-lift animation. */
 .hero h1{
-  font-weight:900;
-  letter-spacing:.25px;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-weight:950;
+  letter-spacing:.35px;
+  -webkit-text-stroke:.65px #102b55;
   color:#102b55;
-  text-shadow:0 2px 0 #ffffff,0 5px 14px #102b5520;
+  background:linear-gradient(105deg,#091d3c 0%,#17477f 28%,#8bb9ed 48%,#17477f 62%,#091d3c 100%);
+  background-size:230% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 1px 0 #ffffff,0 3px 0 #102b5518,0 7px 16px #102b5528;
   transform-origin:center bottom;
-  animation:apexDashboardTitleBounce 2.8s ease-in-out infinite;
+  animation:apexDashboardTitlePremium 4s ease-in-out infinite;
 }
-@keyframes apexDashboardTitleBounce{
-  0%,100%{transform:translateY(0)}
-  12%{transform:translateY(-4px)}
-  24%{transform:translateY(0)}
-  36%{transform:translateY(-2px)}
-  48%{transform:translateY(0)}
+@keyframes apexDashboardTitlePremium{
+  0%,100%{background-position:100% 50%;transform:translateY(0) scale(1);filter:drop-shadow(0 2px 3px #102b5518)}
+  45%{background-position:0% 50%;transform:translateY(-3px) scale(1.012);filter:drop-shadow(0 5px 7px #17477f30)}
+  60%{transform:translateY(-1px) scale(1.006)}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero h1{animation:none}
+  .hero h1{animation:none;background-position:50% 50%}
 }
