@@ -59,8 +59,8 @@ for (const [label, token, file] of [
 const appSource = read('app.js');
 if (/while\s*\(\s*cursor\s*<=\s*currentDay\s*\)/.test(appSource)) pass('advance deductions process current and zero-balance days');
 else fail('advance deductions must include the current day');
-if (!/wallet\.lastProcessedDate\s*=\s*today\(\)/.test(appSource)) pass('editing advance balance does not skip today's deduction');
-else fail('editing advance balance must not skip today's deduction');
+if (!/wallet\.lastProcessedDate\s*=\s*today\(\)/.test(appSource)) pass("editing advance balance does not skip today's deduction");
+else fail("editing advance balance must not skip today's deduction");
 if (appSource.includes('if(remaining<due){advance.lastProcessedDate=cursor;changed=true;break;}')) pass('insufficient advance remains pending without partial deduction');
 else fail('insufficient advance protection is missing');
 
