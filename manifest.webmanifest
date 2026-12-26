@@ -1,17 +1,17 @@
 {
-  "name": "Apex Committee",
-  "short_name": "Apex Committee",
+  "name": "Apex Committee Daily",
+  "short_name": "Apex Daily",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f3f6fb",
   "theme_color": "#102b55",
-  "description": "Apex Committee Management App",
+  "description": "Apex Committee Daily Management App",
   "icons": [
     {
-      "src": "apex-committee-logo-clean.svg",
-      "sizes": "any",
+      "src": "apex-committee-app-icon.svg",
+      "sizes": "512x512",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
