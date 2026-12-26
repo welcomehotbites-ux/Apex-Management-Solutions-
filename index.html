@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#102b55">
   <meta name="description" content="Apex Committee Daily Management App">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="apex-committee-mark-only.svg">
   <link rel="stylesheet" href="styles.css?v=14">
   <title>Apex Committee Daily</title>
 </head>
 <body>
+<div id="startupSplash" class="startup-splash" aria-label="Apex app loading"><img src="apex-committee-mark-only.svg" alt="Apex"></div>
 <header class="topbar" dir="ltr">
   <img class="brand-logo" src="apex-committee-logo-clean.svg" alt="Apex Committee" onerror="this.style.display='none'">
   <div class="top-actions">
@@ -85,4 +86,7 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script><script src="auth.js"></script><script src="app.js?v=18"></script>
+<script>
+(()=>{const splash=document.getElementById("startupSplash");if(!splash)return;const hide=()=>{splash.classList.add("startup-splash-hidden");setTimeout(()=>splash.remove(),450)};window.addEventListener("load",()=>setTimeout(hide,1100),{once:true});setTimeout(hide,4000)})();
+</script>
 </body></html>
