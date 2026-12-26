@@ -336,3 +336,17 @@ body.app-locked .auth-card>*{position:relative;z-index:1}
   .startup-brand-frame{width:90vw;border-radius:17px}
   .startup-brand-content{padding:18px 12px}
 }
+
+
+/* Dashboard title: solid black, bold, with no metallic gradient or animation. */
+.hero h1{
+  color:#000!important;
+  -webkit-text-fill-color:#000!important;
+  -webkit-text-stroke:0!important;
+  background:none!important;
+  text-shadow:none!important;
+  font-weight:900!important;
+  letter-spacing:.25px;
+  animation:none!important;
+  filter:none!important;
+}
