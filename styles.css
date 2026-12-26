@@ -164,3 +164,33 @@ body.member-mode .tab[data-tab="backup"],body.staff-mode .tab[data-tab="backup"]
 .delete-dialog-card>[data-delete-cancel]{justify-self:end;min-width:100px}
 .danger-soft{background:#fff5f5!important;color:#9b2c2c!important;border-color:#fed7d7!important}
 @media(max-width:560px){.analytics-grid{grid-template-columns:1fr;gap:9px}.analytics-wide{grid-column:auto}.analytics-card{padding:13px}.donut-chart{width:154px;height:154px}.trend-labels b{font-size:9px}.delete-dialog-card{padding:14px}}
+
+
+/* Two-stage premium motion: welcome at launch, dashboard reveal after sign-in. */
+.startup-splash{background:radial-gradient(ellipse at 50% 42%,#fff 0%,#f5f8fc 52%,#dfe7f1 100%)}
+.startup-splash-content{position:relative;z-index:2;width:min(88vw,520px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 18px;animation:apexWelcomeContent 1.05s cubic-bezier(.2,.8,.2,1) both}
+.startup-logo-frame{width:clamp(150px,42vw,245px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#fff,#eaf0f8);border:1px solid #c8d3e2;box-shadow:0 18px 55px #102b5520,inset 0 2px 8px #fff;animation:apexLogoFloat 2.5s ease-in-out infinite}
+.startup-logo-frame:before{content:"";position:absolute;width:clamp(165px,46vw,270px);aspect-ratio:1;border:1px solid #9aaec8a6;border-radius:50%;box-shadow:0 0 0 8px #ffffff66,0 0 34px #2458a622;animation:apexRingPulse 2.1s ease-out infinite}
+.startup-logo-frame img{width:72%;height:72%;object-fit:contain;filter:drop-shadow(0 9px 15px #102b5524)}
+.startup-kicker{margin-top:27px;color:#71829b;font-size:12px;font-weight:850;letter-spacing:4px;animation:apexTextReveal .65s .35s both}
+.startup-title{margin:9px 0 0;color:#102b55;font-size:clamp(20px,5vw,30px);font-weight:900;letter-spacing:.7px;line-height:1.25;animation:apexTextReveal .7s .5s both}
+.startup-subtitle{margin:11px 0 0;color:#62738c;font-size:clamp(13px,3.5vw,16px);font-weight:600;animation:apexTextReveal .7s .68s both}
+.startup-loader{display:flex;gap:7px;margin-top:27px}
+.startup-loader i{width:7px;height:7px;border-radius:50%;background:#2458a6;animation:apexLoaderDot .9s ease-in-out infinite}
+.startup-loader i:nth-child(2){animation-delay:.14s}.startup-loader i:nth-child(3){animation-delay:.28s}
+.startup-orbit{position:absolute;z-index:1;width:min(90vw,660px);height:min(90vw,660px);border:1px solid #aabbd033;border-radius:50%;pointer-events:none}
+.startup-orbit-one{transform:scaleY(.42) rotate(-24deg);animation:apexOrbit 8s linear infinite}
+.startup-orbit-two{transform:scaleY(.58) rotate(34deg);border-color:#2458a61c;animation:apexOrbit 12s linear infinite reverse}
+@keyframes apexWelcomeContent{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes apexLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes apexRingPulse{0%,100%{transform:scale(.96);opacity:.55}50%{transform:scale(1.04);opacity:1}}
+@keyframes apexTextReveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes apexLoaderDot{0%,80%,100%{opacity:.35;transform:scale(.72)}40%{opacity:1;transform:scale(1.15)}}
+@keyframes apexOrbit{to{rotate:360deg}}
+body.dashboard-entering main>.hero,body.dashboard-entering main>.stats,body.dashboard-entering main>.tabs,body.dashboard-entering main>.analytics-grid{animation:apexDashboardReveal .62s cubic-bezier(.2,.75,.25,1) both}
+body.dashboard-entering main>.hero{animation-delay:.04s}
+body.dashboard-entering main>.stats{animation-delay:.18s}
+body.dashboard-entering main>.tabs{animation-delay:.32s}
+body.dashboard-entering main>.analytics-grid{animation-delay:.46s}
+@keyframes apexDashboardReveal{from{opacity:0;transform:translateY(20px) scale(.99);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.startup-splash-content,.startup-logo-frame,.startup-logo-frame:before,.startup-kicker,.startup-title,.startup-subtitle,.startup-loader i,.startup-orbit,body.dashboard-entering main>.hero,body.dashboard-entering main>.stats,body.dashboard-entering main>.tabs,body.dashboard-entering main>.analytics-grid{animation:none!important;transition:none!important}}
