@@ -8,7 +8,7 @@
   "description": "Apex Committee Daily Management App",
   "icons": [
     {
-      "src": "apex-committee-app-icon.svg",
+      "src": "apex-committee-mark-only.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
