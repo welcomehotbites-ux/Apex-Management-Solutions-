@@ -104,3 +104,21 @@ body.member-mode .admin-only,body.staff-mode .admin-only,body.viewer-mode .admin
 
 /* Backup tools are admin-only, so keep their navigation entry hidden for other roles too. */
 body.member-mode .tab[data-tab="backup"],body.staff-mode .tab[data-tab="backup"],body.viewer-mode .tab[data-tab="backup"]{display:none!important}
+
+
+/* Premium folder-style dashboard navigation */
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;margin:20px 0 16px;overflow:visible;width:100%}
+.tab{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:116px;padding:16px 12px;border:1px solid #d7e1ee;border-radius:19px;background:linear-gradient(155deg,#ffffff 0%,#f4f7fc 100%);color:#18365f;font-size:15px;font-weight:800;line-height:1.4;white-space:normal;box-shadow:0 7px 18px #102b5510, inset 0 1px 0 #fff;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.tab:before{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#eaf1fb,#dce7f6);font-size:27px;line-height:1;filter:none;box-shadow:inset 0 1px 0 #fff,0 3px 8px #102b5510}
+.tab:after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:linear-gradient(135deg,#ffffff99,transparent 60%);pointer-events:none}
+.tab[data-tab="members"]:before{content:"👥"}
+.tab[data-tab="collection"]:before{content:"💳"}
+.tab[data-tab="committees"]:before{content:"📁"}
+.tab[data-tab="reports"]:before{content:"📊"}
+.tab[data-tab="backup"]:before{content:"🗂️"}
+.tab[data-tab="settings"]:before{content:"⚙️"}
+.tab:hover{transform:translateY(-2px);border-color:#9eb5d4;box-shadow:0 11px 24px #102b5518}
+.tab.active{background:linear-gradient(145deg,#2458a6 0%,#102b55 100%);color:#fff;border-color:#102b55;box-shadow:0 9px 22px #102b5533}
+.tab.active:before{background:linear-gradient(145deg,#ffffff,#dce8f8);box-shadow:0 4px 10px #061a3830}
+.tab:focus-visible{outline:3px solid #80b5ff;outline-offset:3px}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tab{min-height:108px;padding:13px 8px;border-radius:16px;font-size:14px}.tab:before{width:44px;height:44px;font-size:25px}}
