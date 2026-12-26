@@ -25,11 +25,11 @@
       <h1 id="loginBrandName">APEX MANAGEMENT SOLUTIONS</h1>
       <p id="loginBrandTagline" data-i18n="loginTagline">یوزر نیم، موبائل نمبر یا ای میل سے لاگ اِن کریں</p>
       <form id="loginForm" class="stack-form">
-        <label><span data-i18n="loginIdentifierLabel">یوزر نیم / موبائل نمبر / ای میل</span><input id="loginIdentifier" autocomplete="username" placeholder="Enter your mobile number, username or email" required></label>
-        <label><span data-i18n="passwordLabel">پاس ورڈ</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
-        <button class="primary" type="submit">Login</button>
+        <label><span data-i18n="loginIdentifierLabel">یوزر نیم / موبائل نمبر / ای میل</span><input id="loginIdentifier" autocomplete="username" data-i18n-placeholder="loginIdentifierPlaceholder" placeholder="موبائل نمبر، یوزر نیم یا ای میل درج کریں" required></label>
+        <label><span data-i18n="passwordLabel">پاس ورڈ</span><input id="loginPassword" type="password" autocomplete="current-password" data-i18n-placeholder="passwordPlaceholder" placeholder="اپنا پاس ورڈ درج کریں" required></label>
+        <button class="primary" type="submit" data-i18n="login">Login</button>
       </form>
-      <div class="auth-links"><button type="button" id="forgotPasswordBtn">Forgot Password?</button><button type="button" id="forgotUsernameBtn">Forgot Username?</button></div>
+      <div class="auth-links"><button type="button" id="forgotPasswordBtn" data-i18n="forgotPassword">Forgot Password?</button><button type="button" id="forgotUsernameBtn" data-i18n="forgotUsername">Forgot Username?</button></div>
       <p id="authMessage" class="note" role="status"></p>
       <details class="first-admin"><summary data-i18n="firstAdmin">پہلا Admin اکاؤنٹ بنائیں</summary>
         <form id="firstAdminForm" class="stack-form">
@@ -77,5 +77,5 @@
   <footer><span>Developer: Moazzam Riaz</span><span>Apex Committee</span></footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script><script src="auth.js"></script><script src="app.js?v=9"></script>
+<script src="supabase-config.js"></script><script src="auth.js"></script><script src="app.js?v=10"></script>
 </body></html>
