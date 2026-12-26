@@ -303,3 +303,8 @@ body.app-locked .auth-card>*{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){
   .hero h1{animation:none;background-position:50% 50%}
 }
+
+/* Splash screen: centered Apex symbol only, with no extra text. */
+.startup-splash-content.startup-mark-only{width:100%;min-height:100%;padding:0;justify-content:center;}
+.startup-mark-only .startup-logo-frame{width:clamp(220px,62vw,340px);}
+.startup-mark-only .startup-logo-frame img{width:82%;height:82%;}
