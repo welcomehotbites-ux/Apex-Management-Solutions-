@@ -57,3 +57,13 @@ for (const [label, token, file] of [
 
 if (process.exitCode) process.exit(process.exitCode);
 console.log('All APEX regression checks passed.');
+
+for (const [label, token, file] of [
+  ['startup welcome animation', 'startup-splash-content', 'index.html'],
+  ['startup bilingual welcome text', 'data-startup-en', 'index.html'],
+  ['post-login dashboard animation', 'dashboard-entering', 'auth.js'],
+  ['reduced-motion accessibility', 'prefers-reduced-motion:reduce', 'styles.css']
+]) {
+  if (read(file).includes(token)) pass(label + ' hook exists');
+  else fail(label + ' hook is missing');
+}
