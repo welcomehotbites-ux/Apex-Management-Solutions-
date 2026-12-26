@@ -290,3 +290,11 @@ body.viewer-mode .payment-delete-panel,body.member-mode .payment-delete-panel{di
 /* Member list: always show daily status and a separate advance wallet input for admins. */
 .member-advance-box{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}.member-advance-box input{width:126px;min-width:0;padding:7px 8px;font-size:12px}.member-advance-box .advance-deposit-btn{background:#e8f7ef!important;color:#12643d!important;border-color:#9bd5b5!important;font-weight:750}.member-daily-status{display:inline-flex!important;visibility:visible!important;opacity:1!important}.member-daily-status .payment-status-btn{display:inline-flex!important;visibility:visible!important}@media(max-width:560px){.member-advance-box{width:100%}.member-advance-box input{flex:1;width:auto}.member-daily-status{width:auto!important}}
 body.viewer-mode .member-daily-status,body.member-mode .member-daily-status,body.staff-mode .member-daily-status,body.viewer-mode .member-advance-box,body.member-mode .member-advance-box,body.staff-mode .member-advance-box{display:none!important}
+
+/* Paid/Unpaid controls belong only in the Members folder; use clear state colors there. */
+.member-daily-status .payment-status-btn{background:#f4f6f9;color:#475569;border-color:#d8e0ea}
+.member-daily-status .payment-status-btn.is-paid{background:#e7f8ed!important;color:#16723b!important;border-color:#8bd3a4!important;font-weight:850}
+.member-daily-status .payment-status-btn.is-unpaid{background:#fff0f0!important;color:#a32929!important;border-color:#f1b4b4!important;font-weight:850}
+.payment-status-label{display:inline-flex;align-items:center;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:800}
+.payment-status-label.is-paid{background:#e7f8ed;color:#16723b}
+.payment-status-label.is-unpaid{background:#fff0f0;color:#a32929}
