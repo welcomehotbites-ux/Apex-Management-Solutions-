@@ -277,3 +277,24 @@ body.app-locked .auth-card>*{position:relative;z-index:1}
 /* Show the matching analytics only while its related section is open. */
 .analytics-grid{display:none}.analytics-grid.is-visible{display:grid}
 .analytics-grid .analytics-card.is-hidden{display:none}
+
+
+/* Dashboard brand heading: stronger, clearer type with a gentle premium bounce. */
+.hero h1{
+  font-weight:900;
+  letter-spacing:.25px;
+  color:#102b55;
+  text-shadow:0 2px 0 #ffffff,0 5px 14px #102b5520;
+  transform-origin:center bottom;
+  animation:apexDashboardTitleBounce 2.8s ease-in-out infinite;
+}
+@keyframes apexDashboardTitleBounce{
+  0%,100%{transform:translateY(0)}
+  12%{transform:translateY(-4px)}
+  24%{transform:translateY(0)}
+  36%{transform:translateY(-2px)}
+  48%{transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero h1{animation:none}
+}
