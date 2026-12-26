@@ -310,3 +310,34 @@ body.viewer-mode .member-daily-status,body.member-mode .member-daily-status,body
 .member-daily-status .payment-status-btn[data-member-status="paid"]{background:#dcfce7!important;color:#166534!important;border-color:#86efac!important;}
 .member-daily-status .payment-status-btn[data-member-status="unpaid"]{background:#fee2e2!important;color:#991b1b!important;border-color:#fca5a5!important;}
 .member-daily-status .payment-status-btn.is-paid[data-member-status="paid"],.member-daily-status .payment-status-btn.is-unpaid[data-member-status="unpaid"]{box-shadow:inset 0 0 0 1px currentColor,0 2px 7px #102b5518;}
+
+
+/* Final polish: a clearly visible clockwise light orbit around the complete login card. */
+body.app-locked .auth-card{position:relative;isolation:isolate}
+body.app-locked .auth-card:after{
+  content:"";position:absolute;inset:2px;border-radius:inherit;padding:3px;
+  pointer-events:none;z-index:2;
+  background:conic-gradient(from 0deg,transparent 0deg,transparent 245deg,#7eb5ff 278deg,#ffffff 300deg,#9fcaff 316deg,transparent 340deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  filter:drop-shadow(0 0 5px #76adff) drop-shadow(0 0 10px #b9d8ff);
+  animation:apexLoginClockwiseOrbit 4.6s linear infinite;
+}
+@keyframes apexLoginClockwiseOrbit{to{transform:rotate(360deg)}}
+
+/* Elegant metallic shimmer on the dashboard's main title and Apex brand mark. */
+body.app-ready .hero h1{
+  background:linear-gradient(100deg,#102b55 0%,#24558c 28%,#d8e8fa 46%,#ffffff 50%,#9bbde5 56%,#102b55 78%,#24558c 100%);
+  background-size:240% 100%;background-position:100% 50%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-fill-color:transparent;
+  animation:apexDashboardTitleShimmer 5.2s ease-in-out infinite;
+  filter:drop-shadow(0 2px 3px #102b5518);
+}
+.topbar .brand-logo{filter:drop-shadow(0 3px 7px #24558a35);animation:apexBrandMarkFloat 4.8s ease-in-out infinite}
+@keyframes apexDashboardTitleShimmer{0%,12%{background-position:100% 50%}65%,100%{background-position:0% 50%}}
+@keyframes apexBrandMarkFloat{0%,100%{transform:translateY(0);filter:drop-shadow(0 3px 7px #24558a35)}50%{transform:translateY(-2px);filter:drop-shadow(0 5px 12px #6c9fd866)}}
+@media(prefers-reduced-motion:reduce){
+ body.app-locked .auth-card:after,body.app-ready .hero h1,.topbar .brand-logo{animation:none!important}
+ body.app-ready .hero h1{background:none;color:#102b55;-webkit-text-fill-color:#102b55}
+}
