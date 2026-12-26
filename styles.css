@@ -82,3 +82,5 @@ body.app-locked .auth-card{width:100%;background:rgba(255,255,255,.97);border:1p
 .startup-splash:after{inset:5% -18%;border:1px solid #aeb9c855;border-left:0;border-right:0;border-radius:50%;transform:rotate(-18deg);box-shadow:0 16px 0 -15px #102b5533,0 -16px 0 -15px #b8c2cf88}
 .startup-splash img{position:relative;z-index:1;display:block;width:min(76vw,390px);height:auto;max-height:58vh;object-fit:contain;filter:drop-shadow(0 14px 22px #102b5520)}
 .startup-splash.startup-splash-hidden{opacity:0;visibility:hidden;pointer-events:none}
+
+.auth-brand-name{margin:12px 0 0;text-align:center;color:#102b55;font-size:clamp(18px,4vw,24px);font-weight:800;letter-spacing:.4px;line-height:1.25}
