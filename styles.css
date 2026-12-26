@@ -209,7 +209,7 @@ body.dashboard-entering main>.analytics-grid{animation-delay:.46s}
   background-size:220% 180%;background-position:130% 50%;
   transform:skewY(-9deg) rotate(-5deg);transform-origin:50% 50%;
   opacity:.78;mix-blend-mode:screen;
-  animation:apexFlagWave 7.8s ease-in-out infinite;
+  animation:apexFlagWave 5.6s ease-in-out infinite;
 }
 .tabs .tab:before,.tabs .tab>*{position:relative;z-index:1}
 @keyframes apexFlagWave{
@@ -242,7 +242,7 @@ body.dashboard-entering main>.analytics-grid{animation-delay:.46s}
   background:linear-gradient(112deg,transparent 34%,#ffffff10 40%,#ffffffd9 48%,#b9d8ff9c 51%,#ffffff24 55%,transparent 63%);
   background-size:220% 180%;background-position:135% 50%;
   transform:skewY(-8deg) rotate(-5deg);mix-blend-mode:screen;opacity:.75;
-  animation:apexLoginFlagWave 8.2s ease-in-out infinite;
+  animation:apexLoginFlagWave 5.8s ease-in-out infinite;
 }
 .auth-brand>* ,.auth-heading>*{position:relative;z-index:1}
 .auth-brand-name{color:#123d75;text-shadow:0 1px 0 #fff}
@@ -256,3 +256,19 @@ body.dashboard-entering main>.analytics-grid{animation-delay:.46s}
 @media(prefers-reduced-motion:reduce){
  .tabs .tab:after,.auth-brand:after,.auth-heading:after{animation:none!important}
 }
+
+
+/* Make the login-page motion visible across the whole card, not only its header. */
+body.app-locked .auth-card{position:relative;isolation:isolate;overflow:hidden;animation:apexLoginCardReveal .85s cubic-bezier(.2,.75,.25,1) both,apexLoginCardGlow 4.8s ease-in-out 1s infinite}
+body.app-locked .auth-card:before{content:"";position:absolute;z-index:0;top:0;left:-55%;width:42%;height:3px;background:linear-gradient(90deg,transparent,#8abaff,#fff,#8abaff,transparent);filter:drop-shadow(0 0 5px #6ba5f2);animation:apexLoginCardSweep 4.2s ease-in-out infinite;pointer-events:none}
+body.app-locked .auth-card>*{position:relative;z-index:1}
+.auth-brand-logo{animation:apexLoginLogoFloat 5.2s ease-in-out infinite;filter:drop-shadow(0 5px 10px #2458a61c)}
+.auth-input-wrap{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.auth-input-wrap:focus-within{transform:translateY(-2px)}
+.auth-login{transition:transform .22s ease,box-shadow .22s ease}
+.auth-login:hover{transform:translateY(-2px);box-shadow:0 12px 24px #0752bb48}
+@keyframes apexLoginCardReveal{from{opacity:0;transform:translateY(20px) scale(.985);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes apexLoginCardGlow{0%,100%{box-shadow:0 22px 65px #092c5a35,0 0 0 1px #dce8f8}50%{box-shadow:0 24px 70px #092c5a48,0 0 22px #79a9e633,0 0 0 1px #9bbce7}}
+@keyframes apexLoginCardSweep{0%,15%{left:-55%;opacity:0}35%{opacity:1}75%,100%{left:120%;opacity:0}}
+@keyframes apexLoginLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){body.app-locked .auth-card,.auth-brand-logo{animation:none!important}.auth-card:before{display:none!important}.auth-input-wrap,.auth-login{transition:none!important}}
