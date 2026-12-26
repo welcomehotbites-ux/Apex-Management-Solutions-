@@ -390,7 +390,7 @@ body.viewer-mode .member-daily-status,body.member-mode .member-daily-status,body
 .record-update-folder[open]>summary:after{content:"−"}
 .record-update-content{padding:0 14px 14px}
 .record-update-content h3{margin-top:8px}
-record-update-content select[multiple]{min-height:132px}
+.record-update-content select[multiple]{min-height:132px}
 body.viewer-mode .payment-delete-panel,body.member-mode .payment-delete-panel{display:none!important}
 @media(max-width:560px){.payment-delete-panel{padding:11px}.member-advance-box{width:100%}.member-advance-box input{flex:1;width:auto}.record-update-content{padding:0 10px 11px}}
 /* Perimeter-only blue and silver orbit around the login card. */
@@ -400,3 +400,5 @@ body.app-locked .auth-card>*{position:relative;z-index:1}
 body.app-locked .auth-card:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;z-index:2;background:conic-gradient(from var(--apex-login-angle),transparent 0deg 292deg,#477fc5 306deg,#a9c7e8 316deg,#f8fcff 326deg,#8abaff 338deg,#dcecff 346deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 4px #6ba5f2) drop-shadow(0 0 9px #b9d8ff);animation:apexLoginClockwiseOrbit 4.6s linear infinite}
 @keyframes apexLoginClockwiseOrbit{from{--apex-login-angle:0deg}to{--apex-login-angle:360deg}}
 @media(prefers-reduced-motion:reduce){body.app-locked .auth-card:after{animation:none!important;display:none!important}}
+
+body.viewer-mode .member-advance-box,body.member-mode .member-advance-box,body.staff-mode .member-advance-box{display:none!important}
