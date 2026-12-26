@@ -199,3 +199,60 @@ body.dashboard-entering main>.analytics-grid{animation-delay:.46s}
 /* Continuous, subtle diagonal light sweep across closed dashboard folders. */
 @keyframes apexFolderLightSweep{0%{background-position:100% 100%,0 0}100%{background-position:-100% -100%,0 0}}
 @media(prefers-reduced-motion:reduce){.tab:after{animation:none!important;background-position:0 0,0 0!important}}
+
+
+/* Flag-inspired satin wave: slower, softer fabric-like light across every folder. */
+.tabs .tab{overflow:hidden;isolation:isolate}
+.tabs .tab:after{
+  z-index:0;inset:-35% -55%;border-radius:42%;
+  background:linear-gradient(112deg,transparent 34%,#ffffff08 40%,#ffffffb8 47%,#d8ecff8c 50%,#ffffff20 54%,transparent 62%);
+  background-size:220% 180%;background-position:130% 50%;
+  transform:skewY(-9deg) rotate(-5deg);transform-origin:50% 50%;
+  opacity:.78;mix-blend-mode:screen;
+  animation:apexFlagWave 7.8s ease-in-out infinite;
+}
+.tabs .tab:before,.tabs .tab>*{position:relative;z-index:1}
+@keyframes apexFlagWave{
+  0%{background-position:135% 50%;transform:translateX(0) skewY(-9deg) rotate(-5deg);opacity:.18}
+  22%{opacity:.78}
+  52%{transform:translateX(3%) skewY(-5deg) rotate(-2deg)}
+  100%{background-position:-35% 50%;transform:translateX(-2%) skewY(-10deg) rotate(-6deg);opacity:.18}
+}
+/* Brighter jewel-tone folder faces while retaining the Apex navy identity. */
+.tabs .tab[data-tab="members"]{background:linear-gradient(145deg,#f0f8ff,#d5eaff 60%,#c2dcff);border-color:#91bdf0;color:#123d75}
+.tabs .tab[data-tab="collection"]{background:linear-gradient(145deg,#edfff8,#c9f5e5 60%,#a8e9d1);border-color:#78d2b3;color:#075d4b}
+.tabs .tab[data-tab="committees"]{background:linear-gradient(145deg,#fff8e8,#ffe7b8 60%,#ffda91);border-color:#edc16c;color:#80500b}
+.tabs .tab[data-tab="reports"]{background:linear-gradient(145deg,#f5f0ff,#e2d7ff 60%,#d0c0ff);border-color:#b7a0f2;color:#50358d}
+.tabs .tab[data-tab="backup"]{background:linear-gradient(145deg,#effcff,#cceff7 60%,#afe4ef);border-color:#80cddd;color:#14596b}
+.tabs .tab[data-tab="settings"]{background:linear-gradient(145deg,#fff1f4,#ffd9e2 60%,#ffc5d3);border-color:#eea4b7;color:#87334b}
+.tabs .tab[data-tab="members"]:before{background:linear-gradient(145deg,#fff,#c4e0ff)}
+.tabs .tab[data-tab="collection"]:before{background:linear-gradient(145deg,#fff,#b9f0dc)}
+.tabs .tab[data-tab="committees"]:before{background:linear-gradient(145deg,#fff,#ffe0a2)}
+.tabs .tab[data-tab="reports"]:before{background:linear-gradient(145deg,#fff,#d9ccff)}
+.tabs .tab[data-tab="backup"]:before{background:linear-gradient(145deg,#fff,#c6edf5)}
+.tabs .tab[data-tab="settings"]:before{background:linear-gradient(145deg,#fff,#ffd0dc)}
+.tabs .tab.active{background:linear-gradient(145deg,#3477d2 0%,#102b55 100%);color:#fff;border-color:#102b55}
+.tabs .tab.active:after{opacity:.9}
+/* The same slow flag-like sheen highlights the full login identity/header area. */
+.auth-brand,.auth-heading{position:relative;isolation:isolate;overflow:hidden;border-radius:18px}
+.auth-brand{padding:10px 8px 14px;background:linear-gradient(135deg,#f5f9ff,#e5efff 55%,#f8fbff)}
+.auth-heading{padding:13px 14px;background:linear-gradient(135deg,#f1f7ff,#dceaff 55%,#f8fbff)}
+.auth-brand:after,.auth-heading:after{
+  content:"";position:absolute;z-index:0;inset:-45% -60%;pointer-events:none;
+  background:linear-gradient(112deg,transparent 34%,#ffffff10 40%,#ffffffd9 48%,#b9d8ff9c 51%,#ffffff24 55%,transparent 63%);
+  background-size:220% 180%;background-position:135% 50%;
+  transform:skewY(-8deg) rotate(-5deg);mix-blend-mode:screen;opacity:.75;
+  animation:apexLoginFlagWave 8.2s ease-in-out infinite;
+}
+.auth-brand>* ,.auth-heading>*{position:relative;z-index:1}
+.auth-brand-name{color:#123d75;text-shadow:0 1px 0 #fff}
+.auth-heading h2{color:#123d75}
+@keyframes apexLoginFlagWave{
+  0%{background-position:135% 50%;transform:translateX(0) skewY(-8deg) rotate(-5deg);opacity:.15}
+  25%{opacity:.75}
+  55%{transform:translateX(3%) skewY(-4deg) rotate(-2deg)}
+  100%{background-position:-35% 50%;transform:translateX(-2%) skewY(-9deg) rotate(-6deg);opacity:.15}
+}
+@media(prefers-reduced-motion:reduce){
+ .tabs .tab:after,.auth-brand:after,.auth-heading:after{animation:none!important}
+}
