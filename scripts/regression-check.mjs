@@ -69,10 +69,19 @@ for (const [label, token, file] of [
 }
 
 for (const [label, token, file] of [
-  ['startup content hidden before animation', 'startup-pending', 'index.html'],
+  ['startup content hidden before animation', '<body class="startup-pending">', 'index.html'],
   ['critical first-paint splash overlay', '#startupSplash{position:fixed', 'index.html'],
   ['extended startup animation duration', 'setTimeout(hide,4150)', 'index.html'],
   ['startup state cleared after animation', 'document.body.classList.remove("startup-pending")', 'index.html']
+]) {
+  if (read(file).includes(token)) pass(label + ' hook exists');
+  else fail(label + ' hook is missing');
+}
+
+for (const [label, token, file] of [
+  ['startup-pending body gate', '<body class="startup-pending">', 'index.html'],
+  ['continuous folder light sweep', 'apexFolderLightSweep', 'styles.css'],
+  ['folder light reduced-motion support', '.tab:after{animation:none!important', 'styles.css']
 ]) {
   if (read(file).includes(token)) pass(label + ' hook exists');
   else fail(label + ' hook is missing');
