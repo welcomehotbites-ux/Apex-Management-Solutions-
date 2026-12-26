@@ -23,15 +23,15 @@
   <section id="authGate" class="auth-gate">
     <div class="auth-card">
       <h1 id="loginBrandName">APEX MANAGEMENT SOLUTIONS</h1>
-      <p id="loginBrandTagline">یوزر نیم، موبائل نمبر یا ای میل سے لاگ اِن کریں</p>
+      <p id="loginBrandTagline" data-i18n="loginTagline">یوزر نیم، موبائل نمبر یا ای میل سے لاگ اِن کریں</p>
       <form id="loginForm" class="stack-form">
-        <label>یوزر نیم / موبائل نمبر / ای میل<input id="loginIdentifier" autocomplete="username" placeholder="Enter your mobile number, username or email" required></label>
-        <label>پاس ورڈ<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
+        <label><span data-i18n="loginIdentifierLabel">یوزر نیم / موبائل نمبر / ای میل</span><input id="loginIdentifier" autocomplete="username" placeholder="Enter your mobile number, username or email" required></label>
+        <label><span data-i18n="passwordLabel">پاس ورڈ</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
         <button class="primary" type="submit">Login</button>
       </form>
       <div class="auth-links"><button type="button" id="forgotPasswordBtn">Forgot Password?</button><button type="button" id="forgotUsernameBtn">Forgot Username?</button></div>
       <p id="authMessage" class="note" role="status"></p>
-      <details class="first-admin"><summary>پہلا Admin اکاؤنٹ بنائیں</summary>
+      <details class="first-admin"><summary data-i18n="firstAdmin">پہلا Admin اکاؤنٹ بنائیں</summary>
         <form id="firstAdminForm" class="stack-form">
           <label>نام<input id="adminName" required></label><label>یوزر نیم<input id="adminUsername" required minlength="3"></label>
           <label>ای میل<input id="adminEmail" type="email" required></label><label>پاس ورڈ<input id="adminPassword" type="password" required minlength="8"></label>
@@ -44,7 +44,7 @@
 <main>
   <section class="hero"><div><span class="eyebrow" data-i18n="dashboard">ڈیش بورڈ</span><h1 data-i18n="committeeManagement">کمیٹی مینجمنٹ</h1><p data-i18n="subtitle">روزانہ وصولی، ممبرز اور ادائیگیوں کا ریکارڈ</p></div><div class="offline" id="connectionStatus"></div></section>
   <section class="stats"><article><small data-i18n="totalMembers">کل ممبرز</small><b id="memberCount">0</b></article><article><small data-i18n="todayCollection">آج کی وصولی</small><b id="todayTotal">Rs 0</b></article><article><small data-i18n="dailyInstallment">موجودہ روزانہ قسط</small><b id="dailyAmount">Rs 1,000</b></article></section>
-  <nav class="tabs" aria-label="Main menu"><button class="tab" data-tab="members" data-i18n="membersFolder">📁 ممبرز</button><button class="tab" data-tab="collection" data-i18n="collectInstallment">قسط جمع کریں</button><button class="tab" data-tab="committees">کمیٹیاں</button><button class="tab" data-tab="reports">رپورٹس</button><button class="tab" data-tab="settings" data-i18n="settings">سیٹنگز</button></nav>
+  <nav class="tabs" aria-label="Main menu"><button class="tab" data-tab="members" data-i18n="membersFolder">📁 ممبرز</button><button class="tab" data-tab="collection" data-i18n="collectInstallment">قسط جمع کریں</button><button class="tab" data-tab="committees" data-i18n="committees">کمیٹیاں</button><button class="tab" data-tab="reports" data-i18n="reports">رپورٹس</button><button class="tab" data-tab="settings" data-i18n="settings">سیٹنگز</button></nav>
   <section id="members" class="panel hidden"><div class="panel-head"><h2 data-i18n="membersList">ممبرز لسٹ</h2><button id="addMemberBtn" class="primary"><span data-i18n="newMember">+ نیا ممبر</span></button></div>
     <form id="memberForm" class="inline-form hidden"><input id="memberName" data-i18n-placeholder="memberName" placeholder="ممبر کا نام" required><input id="memberPhone" data-i18n-placeholder="phoneOptional" placeholder="موبائل نمبر (اختیاری)" inputmode="tel"><button class="primary" type="submit" data-i18n="save">محفوظ کریں</button><button type="button" id="cancelMember" data-i18n="cancel">منسوخ</button></form><div id="memberList" class="member-list"></div>
   </section>
@@ -62,10 +62,10 @@
     <h3 data-i18n="pendingToday">آج کی پینڈنگ قسطیں</h3><div id="pendingList"></div>
     <h3 data-i18n="recentCollections">حالیہ وصولیاں</h3><div id="paymentList"></div>
   </section>
-  <section id="committees" class="panel hidden"><h2>کمیٹی مینجمنٹ</h2>
+  <section id="committees" class="panel hidden"><h2 data-i18n="committeeManagement">کمیٹی مینجمنٹ</h2>
     <form id="committeeForm" class="stack-form"><label>کمیٹی کا نام<input id="committeeName" required></label><label>ممبرز منتخب کریں<select id="committeeMembers" multiple size="5" required></select></label><label>باری کا طریقہ<select id="committeeOrder"><option value="fixed">مقررہ ترتیب</option><option value="draw">قرعہ اندازی</option></select></label><button class="primary" type="submit">کمیٹی بنائیں</button></form><div id="committeeList"></div>
   </section>
-  <section id="reports" class="panel hidden"><h2>رپورٹس</h2>
+  <section id="reports" class="panel hidden"><h2 data-i18n="reports">رپورٹس</h2>
     <div class="stack-form"><label>روزانہ رپورٹ کی تاریخ<input id="reportDate" type="date"></label><button type="button" id="dailyReportBtn">روزانہ رپورٹ</button><label>ماہانہ رپورٹ کا مہینہ<input id="reportMonth" type="month"></label><button type="button" id="monthlyReportBtn">ماہانہ رپورٹ</button><label>ممبر منتخب کریں<select id="reportMember"></select></label><button type="button" id="memberReportBtn">ممبر وائز رپورٹ</button><button type="button" id="downloadReportBtn">رپورٹ CSV ڈاؤن لوڈ</button></div><div id="reportResult" class="report-result"></div>
   </section>
   <section id="settings" class="panel hidden"><h2 data-i18n="committeeSettings">کمیٹی سیٹنگز</h2>
