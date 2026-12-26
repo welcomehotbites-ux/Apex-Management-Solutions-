@@ -258,9 +258,8 @@ body.dashboard-entering main>.analytics-grid{animation-delay:.46s}
 }
 
 
-/* Make the login-page motion visible across the whole card, not only its header. */
+/* Login card: keep reveal/glow, but animate light only around the four outer edges. */
 body.app-locked .auth-card{position:relative;isolation:isolate;overflow:hidden;animation:apexLoginCardReveal .85s cubic-bezier(.2,.75,.25,1) both,apexLoginCardGlow 4.8s ease-in-out 1s infinite}
-body.app-locked .auth-card:before{content:"";position:absolute;z-index:0;top:0;left:-55%;width:42%;height:3px;background:linear-gradient(90deg,transparent,#8abaff,#fff,#8abaff,transparent);filter:drop-shadow(0 0 5px #6ba5f2);animation:apexLoginCardSweep 4.2s ease-in-out infinite;pointer-events:none}
 body.app-locked .auth-card>*{position:relative;z-index:1}
 .auth-brand-logo{animation:apexLoginLogoFloat 5.2s ease-in-out infinite;filter:drop-shadow(0 5px 10px #2458a61c)}
 .auth-input-wrap{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
@@ -269,9 +268,8 @@ body.app-locked .auth-card>*{position:relative;z-index:1}
 .auth-login:hover{transform:translateY(-2px);box-shadow:0 12px 24px #0752bb48}
 @keyframes apexLoginCardReveal{from{opacity:0;transform:translateY(20px) scale(.985);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @keyframes apexLoginCardGlow{0%,100%{box-shadow:0 22px 65px #092c5a35,0 0 0 1px #dce8f8}50%{box-shadow:0 24px 70px #092c5a48,0 0 22px #79a9e633,0 0 0 1px #9bbce7}}
-@keyframes apexLoginCardSweep{0%,15%{left:-55%;opacity:0}35%{opacity:1}75%,100%{left:120%;opacity:0}}
 @keyframes apexLoginLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@media(prefers-reduced-motion:reduce){body.app-locked .auth-card,.auth-brand-logo{animation:none!important}.auth-card:before{display:none!important}.auth-input-wrap,.auth-login{transition:none!important}}
+@media(prefers-reduced-motion:reduce){body.app-locked .auth-card,.auth-brand-logo{animation:none!important}.auth-card:after{display:none!important}.auth-input-wrap,.auth-login{transition:none!important}}
 
 .payment-entry{align-items:center}.payment-status-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.payment-status-actions button{font-size:12px;padding:7px 10px}.payment-status-actions .payment-status-btn{background:#f4f6f9;color:#475569;border-color:#d8e0ea}.payment-status-actions .payment-status-btn.is-paid{background:#e7f8ed;color:#16723b;border-color:#9edbb2;font-weight:800}.payment-status-actions .payment-status-btn.is-unpaid{background:#fff0f0;color:#a32929;border-color:#f1b4b4;font-weight:800}@media(max-width:560px){.payment-entry{align-items:flex-start}.payment-status-actions{width:100%;justify-content:flex-start}}
 
