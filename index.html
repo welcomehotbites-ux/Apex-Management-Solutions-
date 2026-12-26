@@ -7,7 +7,7 @@
   <meta name="description" content="Apex Committee">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
   <title>Apex Committee</title>
 </head>
 <body>
@@ -22,15 +22,22 @@
 </header>
   <section id="authGate" class="auth-gate">
     <div class="auth-card">
-      <h1 id="loginBrandName">APEX MANAGEMENT SOLUTIONS</h1>
+      <div class="auth-brand">
+        <img class="auth-brand-logo" src="apex-committee-logo.png" alt="Apex Management Solutions" onerror="this.style.display='none'">
+      </div>
+      <div class="auth-heading">
+        <span class="auth-lock" aria-hidden="true">🔒</span>
+        <div><h2 data-i18n="loginHeading">Login to Your Account</h2><p data-i18n="loginSubheading">Enter your credentials to continue</p></div>
+      </div>
       <p id="loginBrandTagline" class="hidden" aria-hidden="true"></p>
-      <form id="loginForm" class="stack-form">
-        <label><span data-i18n="loginIdentifierLabel">یوزر نیم / موبائل نمبر / ای میل</span><input id="loginIdentifier" autocomplete="username" data-i18n-placeholder="loginIdentifierPlaceholder" placeholder="موبائل نمبر، یوزر نیم یا ای میل درج کریں" required></label>
-        <label><span data-i18n="passwordLabel">پاس ورڈ</span><input id="loginPassword" type="password" autocomplete="current-password" data-i18n-placeholder="passwordPlaceholder" placeholder="اپنا پاس ورڈ درج کریں" required></label>
-        <button class="primary" type="submit" data-i18n="login">Login</button>
+      <form id="loginForm" class="stack-form auth-form">
+        <label><span data-i18n="loginIdentifierLabel">یوزر نیم / موبائل نمبر / ای میل</span><div class="auth-input-wrap"><span aria-hidden="true">👤</span><input id="loginIdentifier" autocomplete="username" data-i18n-placeholder="loginIdentifierPlaceholder" placeholder="موبائل نمبر، یوزر نیم یا ای میل درج کریں" required></div></label>
+        <label><span data-i18n="passwordLabel">پاس ورڈ</span><div class="auth-input-wrap"><span aria-hidden="true">🔒</span><input id="loginPassword" type="password" autocomplete="current-password" data-i18n-placeholder="passwordPlaceholder" placeholder="اپنا پاس ورڈ درج کریں" required><button type="button" id="togglePassword" class="password-toggle" aria-label="Show password">◉</button></div></label>
+        <button class="primary auth-login" type="submit" data-i18n="login">Login</button>
       </form>
-      <div class="auth-links"><button type="button" id="forgotPasswordBtn" data-i18n="forgotPassword">Forgot Password?</button><button type="button" id="forgotUsernameBtn" data-i18n="forgotUsername">Forgot Username?</button></div>
+      <div class="auth-links"><button type="button" id="forgotPasswordBtn" data-i18n="forgotPassword">Forgot Password?</button><button type="button" id="forgotUsernameBtn"><span data-i18n="forgotUsername">Forgot Username?</span> <span data-i18n="contactAdmin">Contact Admin</span></button></div>
       <p id="authMessage" class="note" role="status"></p>
+      <div class="secure-strip"><span aria-hidden="true">🛡️</span><strong data-i18n="securePlatform">Secure &amp; Trusted Platform</strong></div>
       <details class="first-admin"><summary data-i18n="firstAdmin">پہلا Admin اکاؤنٹ بنائیں</summary>
         <form id="firstAdminForm" class="stack-form">
           <label>نام<input id="adminName" required></label><label>یوزر نیم<input id="adminUsername" required minlength="3"></label>
@@ -77,5 +84,5 @@
   <footer><span>Developer: Moazzam Riaz</span><span>Apex Committee</span></footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script><script src="auth.js"></script><script src="app.js?v=13"></script>
+<script src="supabase-config.js"></script><script src="auth.js"></script><script src="app.js?v=14"></script>
 </body></html>
