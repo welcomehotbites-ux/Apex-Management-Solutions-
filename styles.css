@@ -370,3 +370,33 @@ body.app-locked .auth-card>*{position:relative;z-index:1}
 .member-daily-status .payment-status-btn.is-unpaid{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
 @media(max-width:560px){.member-daily-status{width:100%;margin:0 0 4px}.member-actions{align-items:flex-start}}
 body.viewer-mode .member-daily-status,body.member-mode .member-daily-status,body.staff-mode .member-daily-status{display:none!important}
+
+
+/* Advance wallet and Record Update panel styling. */
+.member-advance-box{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.member-advance-box input{width:126px;min-width:110px;padding:7px 8px;font-size:12px}
+.member-advance-box .advance-deposit-btn{background:#e8f7ef!important;color:#12643d!important;border-color:#9bd5b5!important;font-weight:750}
+.advance-summary{display:block;margin-top:5px;color:#176b50;font-size:12px;line-height:1.55}
+.advance-summary b{font-weight:800;color:#075d43}
+.payment-delete-panel{margin-top:22px;padding:14px;border:1px solid #f0caca;border-radius:12px;background:#fffafa}
+.payment-delete-panel h3{margin-top:0}
+.payment-delete-panel select[multiple]{min-height:132px}
+.payment-delete-panel .danger{background:#a32929;color:#fff;border-color:#a32929}
+.payment-delete-panel .note{margin-top:8px}
+.record-update-folder{margin-top:22px;padding:0;overflow:hidden}
+.record-update-folder>summary{cursor:pointer;list-style:none;padding:15px 16px;font-weight:800;display:flex;align-items:center;justify-content:space-between;color:var(--text,#172033)}
+.record-update-folder>summary::-webkit-details-marker{display:none}
+.record-update-folder>summary:after{content:"＋";font-size:18px}
+.record-update-folder[open]>summary:after{content:"−"}
+.record-update-content{padding:0 14px 14px}
+.record-update-content h3{margin-top:8px}
+record-update-content select[multiple]{min-height:132px}
+body.viewer-mode .payment-delete-panel,body.member-mode .payment-delete-panel{display:none!important}
+@media(max-width:560px){.payment-delete-panel{padding:11px}.member-advance-box{width:100%}.member-advance-box input{flex:1;width:auto}.record-update-content{padding:0 10px 11px}}
+/* Perimeter-only blue and silver orbit around the login card. */
+@property --apex-login-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+body.app-locked .auth-card{position:relative;isolation:isolate;overflow:hidden}
+body.app-locked .auth-card>*{position:relative;z-index:1}
+body.app-locked .auth-card:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;z-index:2;background:conic-gradient(from var(--apex-login-angle),transparent 0deg 292deg,#477fc5 306deg,#a9c7e8 316deg,#f8fcff 326deg,#8abaff 338deg,#dcecff 346deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 4px #6ba5f2) drop-shadow(0 0 9px #b9d8ff);animation:apexLoginClockwiseOrbit 4.6s linear infinite}
+@keyframes apexLoginClockwiseOrbit{from{--apex-login-angle:0deg}to{--apex-login-angle:360deg}}
+@media(prefers-reduced-motion:reduce){body.app-locked .auth-card:after{animation:none!important;display:none!important}}
