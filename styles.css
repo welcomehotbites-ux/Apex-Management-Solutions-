@@ -260,7 +260,7 @@ body.dashboard-entering main>.analytics-grid{animation-delay:.46s}
 
 /* Make the login-page motion visible across the whole card, not only its header. */
 body.app-locked .auth-card{position:relative;isolation:isolate;overflow:hidden;animation:apexLoginCardReveal .85s cubic-bezier(.2,.75,.25,1) both,apexLoginCardGlow 4.8s ease-in-out 1s infinite}
-body.app-locked .auth-card:before{content:"";position:absolute;z-index:0;top:0;left:-55%;width:42%;height:3px;background:linear-gradient(90deg,transparent,#8abaff,#fff,#8abaff,transparent);filter:drop-shadow(0 0 5px #6ba5f2);animation:apexLoginCardSweep 4.2s ease-in-out infinite;pointer-events:none}
+body.app-locked .auth-card:before{content:"";position:absolute;z-index:2;inset:0;padding:2px;border-radius:inherit;background:conic-gradient(from var(--apex-login-angle),transparent 0deg 292deg,#6ba5f2 316deg,#fff 329deg,#8abaff 342deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:apexLoginBorderOrbit 3.2s linear infinite;pointer-events:none}
 body.app-locked .auth-card>*{position:relative;z-index:1}
 .auth-brand-logo{animation:apexLoginLogoFloat 5.2s ease-in-out infinite;filter:drop-shadow(0 5px 10px #2458a61c)}
 .auth-input-wrap{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
@@ -269,6 +269,7 @@ body.app-locked .auth-card>*{position:relative;z-index:1}
 .auth-login:hover{transform:translateY(-2px);box-shadow:0 12px 24px #0752bb48}
 @keyframes apexLoginCardReveal{from{opacity:0;transform:translateY(20px) scale(.985);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @keyframes apexLoginCardGlow{0%,100%{box-shadow:0 22px 65px #092c5a35,0 0 0 1px #dce8f8}50%{box-shadow:0 24px 70px #092c5a48,0 0 22px #79a9e633,0 0 0 1px #9bbce7}}
-@keyframes apexLoginCardSweep{0%,15%{left:-55%;opacity:0}35%{opacity:1}75%,100%{left:120%;opacity:0}}
+@property --apex-login-angle{syntax:"<angle>";inherits:false;initial-value:0deg}\n@keyframes apexLoginBorderOrbit{to{--apex-login-angle:360deg}}
 @keyframes apexLoginLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){body.app-locked .auth-card,.auth-brand-logo{animation:none!important}.auth-card:before{display:none!important}.auth-input-wrap,.auth-login{transition:none!important}}
+\n/* Show the matching analytics only while its related section is open. */\n.analytics-grid{display:none}.analytics-grid.is-visible{display:grid}\n.analytics-grid .analytics-card.is-hidden{display:none}\n
