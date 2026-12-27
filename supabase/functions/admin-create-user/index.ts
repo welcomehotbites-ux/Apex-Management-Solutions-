@@ -12,13 +12,22 @@ const reply = (body: unknown, status = 200) =>
     headers: { ...cors, 'Content-Type': 'application/json' },
   });
 
-const getDefaultKey = (pluralEnvName: string, legacyEnvName: string) => {
+const getKey = (pluralEnvName: string, legacyEnvName: string): string | undefined => {
+  // Prefer the legacy JWT service-role key when it is available. It is
+  // explicitly recognized by PostgREST as the service_role JWT.
+  const legacy = Deno.env.get(legacyEnvName);
+  if (legacy) return legacy;
+
   const raw = Deno.env.get(pluralEnvName);
-  if (raw) {
-    const keys = JSON.parse(raw);
-    return keys?.default as string | undefined;
+  if (!raw) return undefined;
+
+  try {
+    const parsed = JSON.parse(raw);
+    if (typeof parsed === 'string') return parsed;
+    return parsed?.default as string | undefined;
+  } catch {
+    return raw;
   }
-  return Deno.env.get(legacyEnvName) || undefined;
 };
 
 Deno.serve(async (req) => {
@@ -26,16 +35,8 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return reply({ error: 'Method not allowed' }, 405);
 
   const url = Deno.env.get('SUPABASE_URL');
-  let publishableKey: string | undefined;
-  let secretKey: string | undefined;
-
-  try {
-    publishableKey = getDefaultKey('SUPABASE_PUBLISHABLE_KEYS', 'SUPABASE_ANON_KEY');
-    secretKey = getDefaultKey('SUPABASE_SECRET_KEYS', 'SUPABASE_SERVICE_ROLE_KEY');
-  } catch (error) {
-    console.error('Supabase API key environment could not be parsed:', error);
-    return reply({ error: 'Server API key configuration is invalid.' }, 500);
-  }
+  const publishableKey = getKey('SUPABASE_PUBLISHABLE_KEYS', 'SUPABASE_ANON_KEY');
+  const secretKey = getKey('SUPABASE_SECRET_KEYS', 'SUPABASE_SERVICE_ROLE_KEY');
 
   if (!url || !publishableKey || !secretKey) {
     console.error('Required Supabase URL or API key is unavailable.');
@@ -48,6 +49,7 @@ Deno.serve(async (req) => {
   const clientOptions = {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   };
+
   const caller = createClient(url, publishableKey, {
     ...clientOptions,
     global: { headers: { Authorization: authHeader } },
@@ -56,7 +58,10 @@ Deno.serve(async (req) => {
   const { data: { user }, error: authError } = await caller.auth.getUser();
   if (authError || !user) return reply({ error: 'Unauthorized' }, 401);
 
+  // This client must use the server-only service-role/secret key.
+  // Never send this key to the browser or return it in a response.
   const admin = createClient(url, secretKey, clientOptions);
+
   const { data: profile, error: profileError } = await admin
     .from('apex_profiles')
     .select('org_id,role,active')
@@ -64,10 +69,16 @@ Deno.serve(async (req) => {
     .maybeSingle();
 
   if (profileError) {
-    console.error('Admin profile lookup failed:', profileError.message);
+    console.error('Admin profile lookup failed:', {
+      message: profileError.message,
+      code: profileError.code,
+      details: profileError.details,
+      hint: profileError.hint,
+    });
     return reply({ error: 'Could not verify admin profile.' }, 500);
   }
-  if (!profile || profile.role !== 'admin' || profile.active !== true) {
+
+  if (!profile || profile.role !== 'admin' || profile.active !== true || !profile.org_id) {
     return reply({ error: 'Active admin account required' }, 403);
   }
 
@@ -94,7 +105,7 @@ Deno.serve(async (req) => {
     !/^[a-zA-Z0-9._-]+$/.test(username) ||
     password.length < 8 ||
     (!email && !phone) ||
-    (phone && !/^\\+?[0-9]{8,15}$/.test(phone)) ||
+    (phone && !/^\+?[0-9]{8,15}$/.test(phone)) ||
     (!email && phone && !manualPhoneVerified)
   ) {
     return reply({
@@ -129,9 +140,11 @@ Deno.serve(async (req) => {
     Array.isArray(state?.data?.members) &&
     state.data.members.some((member: { id?: string }) => String(member.id) === memberId);
 
-  if (!memberExists) return reply({ error: 'Select a valid member from this organization.' }, 400);
+  if (!memberExists) {
+    return reply({ error: 'Select a valid member from this organization.' }, 400);
+  }
 
-  const { data: created, error } = await admin.auth.admin.createUser({
+  const { data: created, error: createError } = await admin.auth.admin.createUser({
     email: email || undefined,
     phone: phone || undefined,
     password,
@@ -140,8 +153,8 @@ Deno.serve(async (req) => {
     user_metadata: { username },
   });
 
-  if (error || !created.user) {
-    return reply({ error: error?.message || 'Could not create user' }, 400);
+  if (createError || !created.user) {
+    return reply({ error: createError?.message || 'Could not create user' }, 400);
   }
 
   const { error: insertError } = await admin.from('apex_profiles').insert({
@@ -155,7 +168,9 @@ Deno.serve(async (req) => {
   });
 
   if (insertError) {
-    await admin.auth.admin.deleteUser(created.user.id);
+    console.error('Profile insert failed:', insertError.message);
+    const { error: rollbackError } = await admin.auth.admin.deleteUser(created.user.id);
+    if (rollbackError) console.error('User rollback failed:', rollbackError.message);
     return reply({ error: insertError.message }, 400);
   }
 
